@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add Product - HIDDEN GEM</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#ffb2b7",
+                        "on-secondary-fixed-variant": "#92002a",
+                        "on-error": "#690005",
+                        "secondary-container": "#b50036",
+                        "primary-container": "#29a195",
+                        "surface-container-highest": "#2d3449",
+                        "secondary-fixed": "#ffdadb",
+                        "error-container": "#93000a",
+                        "surface-dim": "#0b1326",
+                        "on-tertiary-fixed-variant": "#5a4300",
+                        "tertiary-container": "#b68a00",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "inverse-on-surface": "#283044",
+                        "primary": "#6bd8cb",
+                        "on-tertiary-fixed": "#251a00",
+                        "tertiary-fixed": "#ffdf9a",
+                        "surface-tint": "#6bd8cb",
+                        "on-primary-container": "#00302b",
+                        "inverse-surface": "#dae2fd",
+                        "outline-variant": "#3d4947",
+                        "on-surface": "#dae2fd",
+                        "tertiary-fixed-dim": "#f7be1d",
+                        "background": "#0b1326",
+                        "on-tertiary-container": "#372700",
+                        "tertiary": "#f7be1d",
+                        "on-surface-variant": "#bcc9c6",
+                        "on-secondary": "#67001b",
+                        "on-secondary-fixed": "#40000d",
+                        "on-primary-fixed-variant": "#005049",
+                        "surface-container-high": "#222a3d",
+                        "on-tertiary": "#3f2e00",
+                        "surface-container-low": "#131b2e",
+                        "surface-container-lowest": "#060e20",
+                        "surface-container": "#171f33",
+                        "surface": "#0b1326",
+                        "on-secondary-container": "#ffc2c4",
+                        "inverse-primary": "#006a61",
+                        "surface-variant": "#2d3449",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed": "#00201d",
+                        "secondary": "#ffb2b7",
+                        "outline": "#879391",
+                        "on-background": "#dae2fd",
+                        "on-primary": "#003732",
+                        "surface-bright": "#31394d",
+                        "primary-fixed": "#89f5e7",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "24px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Space Grotesk"],
+                        "body-md": ["Space Grotesk"],
+                        "headline-xl": ["Space Grotesk"],
+                        "headline-sm": ["Space Grotesk"],
+                        "label-lg": ["Space Grotesk"],
+                        "headline-lg": ["Space Grotesk"],
+                        "headline-lg-mobile": ["Space Grotesk"],
+                        "body-lg": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #0b1326; color: #dae2fd; }
+        .glass-panel {
+            background: rgba(45, 52, 73, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(135, 147, 145, 0.1);
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-surface/60 dark:bg-surface-dim/60 backdrop-blur-xl shadow-sm docked full-width top-0 sticky z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-stack-sm">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+<span class="font-headline-sm text-headline-sm md:font-headline-md md:text-headline-md text-on-surface font-bold tracking-tighter">HIDDEN GEM</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full hover:bg-surface-variant flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">settings_brightness</span>
+</button>
+</div>
+</header>
+<div class="flex">
+<!-- NavigationDrawer (Hidden on Mobile, Visible on Desktop) -->
+<aside class="hidden md:flex h-screen sticky top-[72px] w-80 rounded-r-xl shadow-xl bg-surface-container-high dark:bg-surface-container-highest flex-col p-stack-md shrink-0 border-r border-outline-variant/20">
+<div class="flex items-center gap-4 mb-8 p-4 bg-surface-container-highest rounded-xl">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Role Switcher</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Switch your workspace</span>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-4 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-variant transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-lg text-label-lg">Customer View</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-variant transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+<span class="font-label-lg text-label-lg">Rider View</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-full bg-primary-container text-on-primary-container hover:opacity-80 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2" data-weight="fill" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-label-lg text-label-lg font-bold">Attendant View</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-variant transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="font-label-lg text-label-lg">Manager View</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-4xl mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<div class="mb-stack-lg flex justify-between items-end">
+<div>
+<h1 class="font-headline-xl text-headline-xl text-primary font-bold">Add New Product</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Create a new listing for the inventory catalog.</p>
+</div>
+</div>
+<form class="space-y-stack-lg">
+<!-- Image Upload Bento -->
+<section class="glass-panel p-6 rounded-[24px]">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-4">Media</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Primary Image -->
+<div class="md:col-span-2 aspect-[4/3] rounded-xl border-2 border-dashed border-outline-variant bg-surface-container-lowest flex flex-col items-center justify-center hover:border-primary transition-colors cursor-pointer group">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-container transition-colors mb-4">
+<span class="material-symbols-outlined text-outline group-hover:text-primary text-3xl">add_photo_alternate</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">Upload Primary Image</span>
+<span class="font-label-md text-label-md text-on-surface-variant mt-1">High-res JPG or PNG</span>
+</div>
+<!-- Secondary Images -->
+<div class="grid grid-cols-2 md:grid-cols-1 gap-4">
+<div class="aspect-square rounded-xl border-2 border-dashed border-outline-variant bg-surface-container-lowest flex items-center justify-center hover:border-primary transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-outline group-hover:text-primary">add</span>
+</div>
+<div class="aspect-square rounded-xl border-2 border-dashed border-outline-variant bg-surface-container-lowest flex items-center justify-center hover:border-primary transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-outline group-hover:text-primary">add</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Basic Info -->
+<section class="glass-panel p-6 rounded-[24px] space-y-6">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-4">Basic Details</h2>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Product Name</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-outline" placeholder="e.g. Silk Velvet Evening Gown" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Description</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-outline resize-none" placeholder="Describe the materials, fit, and aesthetic..." rows="4"></textarea>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Price</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 font-label-lg text-label-lg text-on-surface-variant">KES</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg pl-14 pr-4 py-3 text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-outline" placeholder="0.00" type="number"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Stock Level</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-outline" placeholder="Quantity available" type="number"/>
+</div>
+</div>
+</section>
+<!-- Categorization -->
+<section class="glass-panel p-6 rounded-[24px] space-y-6">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-4">Organization</h2>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-3">Category</label>
+<div class="flex flex-wrap gap-2">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="category" type="radio"/>
+<span class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant transition-colors peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-container peer-checked:font-bold">Dresses</span>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="category" type="radio"/>
+<span class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant transition-colors peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-container peer-checked:font-bold">Shoes</span>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="category" type="radio"/>
+<span class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant transition-colors peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-container peer-checked:font-bold">Bags</span>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="category" type="radio"/>
+<span class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant transition-colors peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-container peer-checked:font-bold">Accessories</span>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="category" type="radio"/>
+<span class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant transition-colors peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-container peer-checked:font-bold">Men's Wear</span>
+</label>
+</div>
+</div>
+</section>
+<!-- Variants -->
+<section class="glass-panel p-6 rounded-[24px] space-y-6">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-4">Variants</h2>
+<!-- Sizes -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-3">Available Sizes</label>
+<div class="flex flex-wrap gap-2">
+<label class="cursor-pointer">
+<input class="peer sr-only" type="checkbox"/>
+<span class="w-12 h-12 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant transition-colors peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-container">S</span>
+</label>
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<span class="w-12 h-12 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant transition-colors peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-container">M</span>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" type="checkbox"/>
+<span class="w-12 h-12 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant transition-colors peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-container">L</span>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" type="checkbox"/>
+<span class="w-12 h-12 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-variant transition-colors peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-container">XL</span>
+</label>
+</div>
+</div>
+<!-- Colors -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-3">Colors</label>
+<div class="flex flex-wrap gap-3">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<span class="w-10 h-10 rounded-full bg-black border-2 border-transparent peer-checked:border-primary flex items-center justify-center ring-2 ring-transparent peer-checked:ring-primary/30 transition-all"></span>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" type="checkbox"/>
+<span class="w-10 h-10 rounded-full bg-white border-2 border-outline-variant peer-checked:border-primary flex items-center justify-center ring-2 ring-transparent peer-checked:ring-primary/30 transition-all"></span>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" type="checkbox"/>
+<span class="w-10 h-10 rounded-full bg-secondary-container border-2 border-transparent peer-checked:border-primary flex items-center justify-center ring-2 ring-transparent peer-checked:ring-primary/30 transition-all"></span>
+</label>
+<button class="w-10 h-10 rounded-full border border-dashed border-outline-variant text-on-surface-variant flex items-center justify-center hover:bg-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Publishing -->
+<section class="glass-panel p-6 rounded-[24px] space-y-6">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-4">Publishing Options</h2>
+<label class="flex items-center justify-between cursor-pointer p-4 rounded-xl border border-outline-variant hover:bg-surface-variant/50 transition-colors">
+<div>
+<span class="block font-label-lg text-label-lg text-on-surface font-bold">Featured Product</span>
+<span class="block font-label-md text-label-md text-on-surface-variant mt-1">Highlight this item on the homepage showcase.</span>
+</div>
+<div class="relative">
+<input class="peer sr-only" type="checkbox"/>
+<div class="block w-10 h-6 bg-surface-container-highest rounded-full border border-outline-variant peer-checked:bg-primary-container peer-checked:border-primary transition-colors"></div>
+<div class="dot absolute left-1 top-1 bg-on-surface-variant w-4 h-4 rounded-full transition-transform peer-checked:translate-x-4 peer-checked:bg-on-primary-container"></div>
+</div>
+</label>
+<label class="flex items-center justify-between cursor-pointer p-4 rounded-xl border border-outline-variant hover:bg-surface-variant/50 transition-colors">
+<div>
+<span class="block font-label-lg text-label-lg text-on-surface font-bold">Publish to Flash Sale</span>
+<span class="block font-label-md text-label-md text-on-surface-variant mt-1">Include in the next 24hr limited drop.</span>
+</div>
+<div class="relative">
+<input class="peer sr-only" type="checkbox"/>
+<div class="block w-10 h-6 bg-surface-container-highest rounded-full border border-outline-variant peer-checked:bg-primary-container peer-checked:border-primary transition-colors"></div>
+<div class="dot absolute left-1 top-1 bg-on-surface-variant w-4 h-4 rounded-full transition-transform peer-checked:translate-x-4 peer-checked:bg-on-primary-container"></div>
+</div>
+</label>
+</section>
+<!-- Actions -->
+<div class="flex flex-col sm:flex-row gap-4 pt-4">
+<button class="flex-1 bg-primary text-[#0d9488] font-headline-sm text-headline-sm font-bold py-4 rounded-xl shadow-[0_4px_14px_0_rgba(107,216,203,0.39)] hover:shadow-[0_6px_20px_rgba(107,216,203,0.23)] hover:opacity-90 transition-all active:scale-[0.98]" type="submit">
+                        Publish Product
+                    </button>
+<button class="flex-1 border-2 border-outline-variant text-on-surface font-headline-sm text-headline-sm font-bold py-4 rounded-xl hover:bg-surface-variant transition-all active:scale-[0.98]" type="button">
+                        Save as Draft
+                    </button>
+</div>
+<div class="h-24 md:h-0"></div> <!-- Bottom spacing for nav -->
+</form>
+</main>
+</div>
+<!-- BottomNavBar (Hidden on Desktop, Visible on Mobile) -->
+<nav class="md:hidden bg-surface/60 dark:bg-surface-dim/60 backdrop-blur-xl shadow-[0px_-10px_30px_rgba(0,0,0,0.1)] fixed bottom-0 w-full z-50 rounded-t-xl fixed bottom-0 left-0 w-full flex justify-around items-center px-margin-mobile pb-6 pt-2 border-t border-outline-variant/10">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 active:scale-95 transition-transform p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1 text-2xl" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 active:scale-95 transition-transform p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1 text-2xl" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-label-md text-label-md">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 active:scale-95 transition-transform p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1 text-2xl" data-icon="assignment">assignment</span>
+<span class="font-label-md text-label-md">Jobs</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container rounded-2xl px-stack-md py-unit active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1 text-2xl" data-icon="grid_view" data-weight="fill" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-label-md text-label-md font-bold">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 active:scale-95 transition-transform p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1 text-2xl" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Insights</span>
+</a>
+</nav>
+</body></html>

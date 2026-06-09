@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ECOSYSTEM - Rider Jobs</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#93000a",
+                        "surface-bright": "#31394d",
+                        "surface-container-low": "#131b2e",
+                        "on-tertiary": "#3f2e00",
+                        "tertiary-container": "#b68a00",
+                        "on-secondary-fixed-variant": "#92002a",
+                        "on-secondary": "#67001b",
+                        "surface-container-highest": "#2d3449",
+                        "on-surface-variant": "#bcc9c6",
+                        "error": "#ffb4ab",
+                        "secondary-fixed-dim": "#ffb2b7",
+                        "surface-variant": "#2d3449",
+                        "secondary-container": "#b50036",
+                        "on-secondary-container": "#ffc2c4",
+                        "on-error": "#690005",
+                        "surface-container-lowest": "#060e20",
+                        "on-surface": "#dae2fd",
+                        "tertiary-fixed-dim": "#f7be1d",
+                        "primary-fixed": "#89f5e7",
+                        "surface-container": "#171f33",
+                        "tertiary": "#f7be1d",
+                        "on-primary-container": "#00302b",
+                        "background": "#0b1326",
+                        "tertiary-fixed": "#ffdf9a",
+                        "inverse-primary": "#006a61",
+                        "on-secondary-fixed": "#40000d",
+                        "primary-container": "#29a195",
+                        "on-primary": "#003732",
+                        "on-background": "#dae2fd",
+                        "secondary": "#ffb2b7",
+                        "outline": "#879391",
+                        "surface-container-high": "#222a3d",
+                        "primary": "#6bd8cb",
+                        "inverse-on-surface": "#283044",
+                        "on-tertiary-container": "#372700",
+                        "surface": "#0b1326",
+                        "outline-variant": "#3d4947",
+                        "inverse-surface": "#dae2fd",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-primary-fixed-variant": "#005049",
+                        "secondary-fixed": "#ffdadb",
+                        "on-tertiary-fixed-variant": "#5a4300",
+                        "surface-dim": "#0b1326",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#6bd8cb",
+                        "on-primary-fixed": "#00201d",
+                        "on-tertiary-fixed": "#251a00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "margin-mobile": "24px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Space Grotesk"],
+                        "body-lg": ["Space Grotesk"],
+                        "label-lg": ["Space Grotesk"],
+                        "label-md": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "headline-xl": ["Space Grotesk"],
+                        "headline-sm": ["Space Grotesk"],
+                        "body-md": ["Space Grotesk"],
+                        "headline-lg-mobile": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            -webkit-font-smoothing: antialiased;
+        }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 20px); }
+        .glass-card {
+            background: rgba(45, 52, 73, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(135, 147, 145, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-safe bg-background text-on-background">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-xl bg-surface-container-low/60 backdrop-blur-xl shadow-sm border-b border-outline-variant/30">
+<div class="flex justify-between items-center px-margin-mobile h-16 max-w-[1440px] mx-auto w-full">
+<button class="text-primary hover:bg-surface-variant/50 transition-colors active:scale-95 duration-200 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">grid_view</span>
+</button>
+<h1 class="font-headline-md text-headline-md tracking-tighter text-primary uppercase">Ecosystem</h1>
+<button class="text-primary hover:bg-surface-variant/50 transition-colors active:scale-95 duration-200 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-[88px] pb-[100px] px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto w-full">
+<!-- Status & Tabs Header -->
+<div class="flex flex-col gap-stack-md mb-stack-lg">
+<div class="flex justify-between items-center">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-background">Logistics View</h2>
+<!-- Go Online Toggle -->
+<label class="flex items-center cursor-pointer gap-2 group">
+<span class="font-label-md text-label-md text-on-surface-variant group-hover:text-primary transition-colors">Offline</span>
+<div class="relative">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-primary after:border-on-primary after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+<span class="font-label-lg text-label-lg text-primary">Online</span>
+</label>
+</div>
+<!-- Custom Tabs -->
+<div class="flex bg-surface-container-high rounded-full p-1 w-full max-w-sm border border-outline-variant/20">
+<button class="flex-1 font-label-lg text-label-lg py-2 rounded-full bg-primary text-on-primary shadow-sm transition-all text-center">
+                    Active
+                </button>
+<button class="flex-1 font-label-lg text-label-lg py-2 rounded-full text-on-surface-variant hover:text-on-surface transition-all text-center">
+                    Completed
+                </button>
+</div>
+</div>
+<!-- Jobs Grid (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Job Card 1 - High Priority -->
+<article class="glass-card rounded-xl p-stack-md flex flex-col gap-stack-md relative overflow-hidden group border border-tertiary/30 bg-surface-container-low/80">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none"></div>
+<div class="flex justify-between items-start z-10">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-tertiary flex items-center gap-1 font-bold">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+                            URGENT PICKUP
+                        </span>
+<h3 class="font-headline-sm text-headline-sm mt-1 text-on-surface">Order #8824A</h3>
+</div>
+<span class="bg-surface-container-high text-on-surface font-label-md text-label-md px-3 py-1 rounded-full border border-outline-variant/50 shadow-sm">
+                        4 mins away
+                    </span>
+</div>
+<div class="flex flex-col gap-3 mt-2 z-10">
+<div class="flex items-center gap-3 bg-surface/50 p-2 rounded-lg border border-outline-variant/20">
+<div class="p-2 bg-surface-variant rounded-full text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Alex Kamau</span>
+</div>
+<div class="flex items-center gap-3 bg-surface/50 p-2 rounded-lg border border-outline-variant/20">
+<div class="p-2 bg-surface-variant rounded-full text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Two Rivers Mall, Ruaka</span>
+</div>
+</div>
+<div class="mt-auto pt-4 flex gap-3 z-10">
+<button class="flex-1 bg-primary text-on-primary font-label-lg text-label-lg py-3 rounded-lg hover:bg-primary-fixed-dim transition-colors flex items-center justify-center gap-2 shadow-sm font-bold">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">map</span>
+                        Open Map
+                    </button>
+<button class="p-3 bg-surface-container-high rounded-lg text-primary hover:bg-surface-variant transition-colors border border-outline-variant/50 shadow-sm">
+<span class="material-symbols-outlined">call</span>
+</button>
+</div>
+</article>
+<!-- Job Card 2 -->
+<article class="glass-card rounded-xl p-stack-md flex flex-col gap-stack-md relative overflow-hidden group bg-surface-container-low/60">
+<div class="flex justify-between items-start z-10">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary flex items-center gap-1 font-bold">
+                            STANDARD DELIVERY
+                        </span>
+<h3 class="font-headline-sm text-headline-sm mt-1 text-on-surface">Order #8825B</h3>
+</div>
+<span class="bg-surface-container-high text-on-surface font-label-md text-label-md px-3 py-1 rounded-full border border-outline-variant/50 shadow-sm">
+                        12 mins away
+                    </span>
+</div>
+<div class="flex flex-col gap-3 mt-2 z-10">
+<div class="flex items-center gap-3 bg-surface/30 p-2 rounded-lg border border-outline-variant/10">
+<div class="p-2 bg-surface-variant rounded-full text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Sarah Ochieng</span>
+</div>
+<div class="flex items-center gap-3 bg-surface/30 p-2 rounded-lg border border-outline-variant/10">
+<div class="p-2 bg-surface-variant rounded-full text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Sarit Centre, Westlands</span>
+</div>
+</div>
+<div class="mt-auto pt-4 flex gap-3 z-10">
+<button class="flex-1 bg-transparent border border-primary text-primary font-label-lg text-label-lg py-2.5 rounded-lg hover:bg-primary/10 transition-colors flex items-center justify-center gap-2 font-bold">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">map</span>
+                        Open Map
+                    </button>
+</div>
+</article>
+<!-- Job Card 3 -->
+<article class="glass-card rounded-xl p-stack-md flex flex-col gap-stack-md relative overflow-hidden group bg-surface-container-low/60">
+<div class="flex justify-between items-start z-10">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary flex items-center gap-1 font-bold">
+                            STANDARD DELIVERY
+                        </span>
+<h3 class="font-headline-sm text-headline-sm mt-1 text-on-surface">Order #8826C</h3>
+</div>
+<span class="bg-surface-container-high text-on-surface font-label-md text-label-md px-3 py-1 rounded-full border border-outline-variant/50 shadow-sm">
+                        25 mins away
+                    </span>
+</div>
+<div class="flex flex-col gap-3 mt-2 z-10">
+<div class="flex items-center gap-3 bg-surface/30 p-2 rounded-lg border border-outline-variant/10">
+<div class="p-2 bg-surface-variant rounded-full text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">David Mutua</span>
+</div>
+<div class="flex items-center gap-3 bg-surface/30 p-2 rounded-lg border border-outline-variant/10">
+<div class="p-2 bg-surface-variant rounded-full text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Village Market, Gigiri</span>
+</div>
+</div>
+<div class="mt-auto pt-4 flex gap-3 z-10">
+<button class="flex-1 bg-transparent border border-primary text-primary font-label-lg text-label-lg py-2.5 rounded-lg hover:bg-primary/10 transition-colors flex items-center justify-center gap-2 font-bold">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">map</span>
+                        Open Map
+                    </button>
+</div>
+</article>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl bg-surface/80 backdrop-blur-xl shadow-[0px_-10px_30px_rgba(0,0,0,0.5)] border-t border-outline-variant/30">
+<div class="flex justify-around items-center h-20 pb-safe px-4">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-300 group w-16">
+<span class="material-symbols-outlined mb-1 group-hover:scale-110 transition-transform">shopping_bag</span>
+<span class="font-label-md text-label-md">Cart</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-2 hover:bg-primary-fixed hover:text-on-primary-fixed transition-all active:scale-90 duration-300 group shadow-md">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<span class="font-label-md text-label-md font-bold">Jobs</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-300 group w-16">
+<span class="material-symbols-outlined mb-1 group-hover:scale-110 transition-transform">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-300 group w-16">
+<span class="material-symbols-outlined mb-1 group-hover:scale-110 transition-transform">insights</span>
+<span class="font-label-md text-label-md">Insights</span>
+</button>
+</div>
+</nav>
+<script>
+        // Simple JS for tab switching visual feedback (demo only)
+        document.querySelectorAll('.flex.bg-surface-container-high button').forEach(button => {
+            button.addEventListener('click', function() {
+                // Reset all
+                document.querySelectorAll('.flex.bg-surface-container-high button').forEach(b => {
+                    b.className = "flex-1 font-label-lg text-label-lg py-2 rounded-full text-on-surface-variant hover:text-on-surface transition-all text-center";
+                });
+                // Set active
+                this.className = "flex-1 font-label-lg text-label-lg py-2 rounded-full bg-primary text-on-primary shadow-sm transition-all text-center";
+            });
+        });
+    </script>
+</body></html>

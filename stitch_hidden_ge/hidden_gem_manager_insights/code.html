@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ecosystem - Insights</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#93000a",
+                        "surface-bright": "#31394d",
+                        "surface-container-low": "#131b2e",
+                        "on-tertiary": "#3f2e00",
+                        "tertiary-container": "#b68a00",
+                        "on-secondary-fixed-variant": "#92002a",
+                        "on-secondary": "#67001b",
+                        "surface-container-highest": "#2d3449",
+                        "on-surface-variant": "#bcc9c6",
+                        "error": "#ffb4ab",
+                        "secondary-fixed-dim": "#ffb2b7",
+                        "surface-variant": "#2d3449",
+                        "secondary-container": "#b50036",
+                        "on-secondary-container": "#ffc2c4",
+                        "on-error": "#690005",
+                        "surface-container-lowest": "#060e20",
+                        "on-surface": "#dae2fd",
+                        "tertiary-fixed-dim": "#f7be1d",
+                        "primary-fixed": "#89f5e7",
+                        "surface-container": "#171f33",
+                        "tertiary": "#f7be1d",
+                        "on-primary-container": "#00302b",
+                        "background": "#0b1326",
+                        "tertiary-fixed": "#ffdf9a",
+                        "inverse-primary": "#006a61",
+                        "on-secondary-fixed": "#40000d",
+                        "primary-container": "#29a195",
+                        "on-primary": "#003732",
+                        "on-background": "#dae2fd",
+                        "secondary": "#ffb2b7",
+                        "outline": "#879391",
+                        "surface-container-high": "#222a3d",
+                        "primary": "#6bd8cb",
+                        "inverse-on-surface": "#283044",
+                        "on-tertiary-container": "#372700",
+                        "surface": "#0b1326",
+                        "outline-variant": "#3d4947",
+                        "inverse-surface": "#dae2fd",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-primary-fixed-variant": "#005049",
+                        "secondary-fixed": "#ffdadb",
+                        "on-tertiary-fixed-variant": "#5a4300",
+                        "surface-dim": "#0b1326",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#6bd8cb",
+                        "on-primary-fixed": "#00201d",
+                        "on-tertiary-fixed": "#251a00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "margin-mobile": "24px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Space Grotesk"],
+                        "body-lg": ["Space Grotesk"],
+                        "label-lg": ["Space Grotesk"],
+                        "label-md": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "headline-xl": ["Space Grotesk"],
+                        "headline-sm": ["Space Grotesk"],
+                        "body-md": ["Space Grotesk"],
+                        "headline-lg-mobile": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-panel {
+            background: rgba(23, 31, 51, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(135, 147, 145, 0.1);
+        }
+        .chart-gradient {
+            background: linear-gradient(180deg, rgba(107, 216, 203, 0.2) 0%, rgba(107, 216, 203, 0) 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24 md:pb-0 pt-16 font-body-md">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-xl bg-surface-container-low/60 backdrop-blur-xl shadow-sm flex justify-between items-center px-margin-mobile h-16 md:px-margin-desktop">
+<button class="text-primary hover:bg-surface-variant/50 transition-colors active:scale-95 duration-200 p-2 rounded-full hidden md:block">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+</button>
+<div class="font-headline-md text-headline-md tracking-tighter text-primary w-full text-center md:text-left md:pl-4">
+            ECOSYSTEM
+        </div>
+<button class="text-primary hover:bg-surface-variant/50 transition-colors active:scale-95 duration-200 p-2 rounded-full hidden md:block">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="px-margin-mobile md:px-margin-desktop pt-stack-lg max-w-[1440px] mx-auto grid grid-cols-4 md:grid-cols-12 gap-gutter">
+<!-- Page Header -->
+<div class="col-span-4 md:col-span-12 mb-stack-md">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg mb-unit">Manager Dashboard</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Real-time performance metrics and AI-driven insights.</p>
+</div>
+<!-- KPI Bento Grid -->
+<section class="col-span-4 md:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-gutter mb-stack-lg">
+<!-- Revenue KPI -->
+<div class="glass-panel rounded-xl p-stack-md shadow-[0px_10px_30px_rgba(0,0,0,0.1)] hover:scale-[1.02] transition-transform duration-300">
+<div class="flex justify-between items-start mb-stack-sm">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Total Revenue</span>
+<span class="material-symbols-outlined text-primary" data-icon="payments">payments</span>
+</div>
+<div class="font-headline-xl text-headline-xl text-primary mb-unit">KSh 4.2M</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[16px]" data-icon="trending_up">trending_up</span>
+<span class="font-label-md text-label-md text-tertiary">+12.5% this week</span>
+</div>
+</div>
+<!-- Active Riders KPI -->
+<div class="glass-panel rounded-xl p-stack-md shadow-[0px_10px_30px_rgba(0,0,0,0.1)] hover:scale-[1.02] transition-transform duration-300">
+<div class="flex justify-between items-start mb-stack-sm">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Active Riders</span>
+<span class="material-symbols-outlined text-primary" data-icon="two_wheeler">two_wheeler</span>
+</div>
+<div class="font-headline-xl text-headline-xl text-on-surface mb-unit">842</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[16px]" data-icon="check_circle">check_circle</span>
+<span class="font-label-md text-label-md text-on-surface-variant">98% on-time delivery</span>
+</div>
+</div>
+<!-- Top Category KPI -->
+<div class="glass-panel rounded-xl p-stack-md shadow-[0px_10px_30px_rgba(0,0,0,0.1)] hover:scale-[1.02] transition-transform duration-300">
+<div class="flex justify-between items-start mb-stack-sm">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Top Category</span>
+<span class="material-symbols-outlined text-tertiary" data-icon="star">star</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface mb-unit mt-2">Luxury Footwear</div>
+<div class="flex items-center gap-2 mt-4">
+<span class="bg-tertiary/20 text-tertiary px-3 py-1 rounded-full font-label-md text-label-md border border-tertiary/30">Exclusive Collection</span>
+</div>
+</div>
+</section>
+<!-- Chart Section -->
+<section class="col-span-4 md:col-span-8 mb-stack-lg">
+<div class="glass-panel rounded-xl p-stack-md h-full shadow-[0px_10px_30px_rgba(0,0,0,0.1)]">
+<div class="flex justify-between items-center mb-stack-md">
+<h2 class="font-headline-sm text-headline-sm">Weekly Sales Growth</h2>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+</button>
+</div>
+<!-- Abstract Chart Representation -->
+<div class="relative h-[250px] w-full mt-stack-md">
+<div class="absolute inset-0 flex items-end justify-between px-4 pb-8 border-b border-outline-variant/30">
+<!-- Y-axis guidelines -->
+<div class="absolute inset-0 flex flex-col justify-between pb-8 pointer-events-none">
+<div class="w-full h-px bg-outline-variant/20"></div>
+<div class="w-full h-px bg-outline-variant/20"></div>
+<div class="w-full h-px bg-outline-variant/20"></div>
+<div class="w-full h-px bg-outline-variant/20"></div>
+</div>
+<!-- Bars -->
+<div class="w-[8%] h-[40%] bg-surface-container-high rounded-t-sm relative group cursor-pointer hover:bg-primary-container transition-colors"></div>
+<div class="w-[8%] h-[55%] bg-surface-container-high rounded-t-sm relative group cursor-pointer hover:bg-primary-container transition-colors"></div>
+<div class="w-[8%] h-[30%] bg-surface-container-high rounded-t-sm relative group cursor-pointer hover:bg-primary-container transition-colors"></div>
+<div class="w-[8%] h-[70%] bg-surface-container-high rounded-t-sm relative group cursor-pointer hover:bg-primary-container transition-colors"></div>
+<div class="w-[8%] h-[85%] bg-primary rounded-t-sm relative group cursor-pointer shadow-[0_0_15px_rgba(107,216,203,0.3)]"></div>
+<div class="w-[8%] h-[60%] bg-surface-container-high rounded-t-sm relative group cursor-pointer hover:bg-primary-container transition-colors"></div>
+<div class="w-[8%] h-[90%] bg-surface-container-high rounded-t-sm relative group cursor-pointer hover:bg-primary-container transition-colors"></div>
+</div>
+<!-- X-axis labels -->
+<div class="absolute bottom-0 inset-x-0 flex justify-between px-4 font-label-md text-label-md text-on-surface-variant">
+<span>Mon</span>
+<span>Tue</span>
+<span>Wed</span>
+<span>Thu</span>
+<span>Fri</span>
+<span>Sat</span>
+<span>Sun</span>
+</div>
+<!-- Overlay Line (Simulated) -->
+<svg class="absolute inset-0 h-[250px] w-full pointer-events-none" preserveaspectratio="none" viewbox="0 0 100 100">
+<path d="M 5 60 Q 15 50, 20 45 T 35 70 T 50 30 T 65 15 T 80 40 T 95 10" fill="none" stroke="#f7be1d" stroke-linecap="round" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</div>
+</section>
+<!-- Predictive AI Section -->
+<section class="col-span-4 md:col-span-4 mb-stack-lg">
+<div class="glass-panel rounded-xl p-stack-md h-full shadow-[0px_10px_30px_rgba(0,0,0,0.1)] relative overflow-hidden">
+<!-- Decorative gradient blob -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/20 blur-3xl rounded-full"></div>
+<div class="flex items-center gap-2 mb-stack-md">
+<span class="material-symbols-outlined text-primary" data-icon="auto_awesome">auto_awesome</span>
+<h2 class="font-headline-sm text-headline-sm">Predictive AI</h2>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<!-- Alert 1 -->
+<div class="bg-surface-container/50 p-4 rounded-lg border border-outline-variant/30 flex gap-3 items-start">
+<span class="material-symbols-outlined text-tertiary mt-1" data-icon="inventory_2">inventory_2</span>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface mb-1">Stock Depletion Risk</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Velvet Rose sneakers projected to sell out by Thursday based on current velocity.</p>
+<button class="mt-2 text-primary font-label-md text-label-md hover:underline">Reorder Now</button>
+</div>
+</div>
+<!-- Alert 2 -->
+<div class="bg-surface-container/50 p-4 rounded-lg border border-outline-variant/30 flex gap-3 items-start">
+<span class="material-symbols-outlined text-primary mt-1" data-icon="trending_up">trending_up</span>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface mb-1">Demand Surge Expected</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Weather models predict rain; anticipate a 30% increase in outerwear orders.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl bg-surface/60 backdrop-blur-xl bg-surface-container-high/60 backdrop-blur-xl shadow-[0px_-10px_30px_rgba(0,0,0,0.3)] flex justify-around items-center h-20 pb-safe px-4">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-300 group">
+<span class="material-symbols-outlined mb-1 group-hover:text-primary" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-label-md text-label-md">Cart</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-300 group">
+<span class="material-symbols-outlined mb-1 group-hover:text-primary" data-icon="local_shipping">local_shipping</span>
+<span class="font-label-md text-label-md">Jobs</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-300 group">
+<span class="material-symbols-outlined mb-1 group-hover:text-primary" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</button>
+<!-- Active State -->
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 duration-300">
+<span class="material-symbols-outlined mb-1" data-icon="insights" style="font-variation-settings: 'FILL' 1;">insights</span>
+<span class="font-label-md text-label-md font-bold">Insights</span>
+</button>
+</nav>
+</body></html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hidden Gem Collections - Cart</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#93000a",
+                        "surface-bright": "#31394d",
+                        "surface-container-low": "#131b2e",
+                        "on-tertiary": "#3f2e00",
+                        "tertiary-container": "#b68a00",
+                        "on-secondary-fixed-variant": "#92002a",
+                        "on-secondary": "#67001b",
+                        "surface-container-highest": "#2d3449",
+                        "on-surface-variant": "#bcc9c6",
+                        "error": "#ffb4ab",
+                        "secondary-fixed-dim": "#ffb2b7",
+                        "surface-variant": "#2d3449",
+                        "secondary-container": "#b50036",
+                        "on-secondary-container": "#ffc2c4",
+                        "on-error": "#690005",
+                        "surface-container-lowest": "#060e20",
+                        "on-surface": "#dae2fd",
+                        "tertiary-fixed-dim": "#f7be1d",
+                        "primary-fixed": "#89f5e7",
+                        "surface-container": "#171f33",
+                        "tertiary": "#f7be1d",
+                        "on-primary-container": "#00302b",
+                        "background": "#0b1326",
+                        "tertiary-fixed": "#ffdf9a",
+                        "inverse-primary": "#006a61",
+                        "on-secondary-fixed": "#40000d",
+                        "primary-container": "#29a195",
+                        "on-primary": "#003732",
+                        "on-background": "#dae2fd",
+                        "secondary": "#ffb2b7",
+                        "outline": "#879391",
+                        "surface-container-high": "#222a3d",
+                        "primary": "#6bd8cb",
+                        "inverse-on-surface": "#283044",
+                        "on-tertiary-container": "#372700",
+                        "surface": "#0b1326",
+                        "outline-variant": "#3d4947",
+                        "inverse-surface": "#dae2fd",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-primary-fixed-variant": "#005049",
+                        "secondary-fixed": "#ffdadb",
+                        "on-tertiary-fixed-variant": "#5a4300",
+                        "surface-dim": "#0b1326",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#6bd8cb",
+                        "on-primary-fixed": "#00201d",
+                        "on-tertiary-fixed": "#251a00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "margin-mobile": "24px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Space Grotesk"],
+                        "body-lg": ["Space Grotesk"],
+                        "label-lg": ["Space Grotesk"],
+                        "label-md": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "headline-xl": ["Space Grotesk"],
+                        "headline-sm": ["Space Grotesk"],
+                        "body-md": ["Space Grotesk"],
+                        "headline-lg-mobile": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        .glass-panel { background: rgba(11, 19, 38, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(218, 226, 253, 0.05); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col pt-16 pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-xl bg-surface-container-low/60 shadow-sm flex justify-between items-center px-margin-mobile h-16 border-b border-outline-variant/20">
+<button class="text-on-surface-variant hover:bg-surface-variant/50 transition-colors active:scale-95 duration-200 p-2 rounded-full">
+<span class="material-symbols-outlined">grid_view</span>
+</button>
+<h1 class="font-headline-md text-headline-md tracking-tighter text-primary">ECOSYSTEM</h1>
+<button class="text-on-surface-variant hover:bg-surface-variant/50 transition-colors active:scale-95 duration-200 p-2 rounded-full">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow px-margin-mobile md:px-margin-desktop w-full max-w-[1440px] mx-auto flex flex-col md:flex-row gap-stack-lg pt-stack-lg">
+<!-- Cart Items Section -->
+<section class="flex-1 flex flex-col gap-stack-md">
+<div class="flex justify-between items-end mb-stack-sm">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Your Selection</h2>
+<span class="font-label-lg text-label-lg text-on-surface-variant bg-surface-container px-3 py-1 rounded-full">2 Items</span>
+</div>
+<!-- Cart Item 1 -->
+<div class="bg-surface-container border border-outline-variant/30 rounded-2xl p-4 flex flex-col sm:flex-row gap-stack-md shadow-sm relative overflow-hidden group hover:border-primary/50 transition-colors">
+<div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+<div class="w-full sm:w-32 h-32 rounded-xl overflow-hidden shrink-0 bg-surface-container-high border border-outline-variant/20">
+<img alt="Emerald Silk Blouse" class="w-full h-full object-cover" data-alt="A luxurious emerald green silk blouse displayed on a sleek, minimalist dark mannequin. The scene is set in a high-end boutique with moody, dramatic lighting that highlights the shimmering texture of the silk. Deep black background with subtle emerald accents to match a modern, premium e-commerce aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6F7nF6xEiFsyUKjH3XNIe8iKDx8h_wwh5TGWcBNPg-apl3pC0QER1E6InA1d0RjOoL-mACPWuNZ-MMDTIpKtqKBkhlRzIntZeHIDigh6DXTw1Kmh96t8vtH6WGIUZgJY-Rkj2bYaslgV0WQQVGPv-R6Gr_xIRnA8JoJG5TYwJ7G8QvwlRZW9eXH4KQLnxDSDGNcW_yY6BmkUTn8NLsfQGYgpQm9h9fhmDmCzHiOWw-K7xz__apecr8m9OBhI8Xp0ckwIebeYSkLOc"/>
+</div>
+<div class="flex flex-col justify-between flex-grow py-1">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Emerald Silk Blouse</h3>
+<button aria-label="Remove item" class="text-on-surface-variant hover:text-error transition-colors p-1 rounded-full hover:bg-error/10">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Size: M <span class="mx-1 opacity-50">•</span> Color: Forest</p>
+</div>
+<div class="flex justify-between items-end mt-stack-md">
+<div class="flex items-center gap-3 bg-surface-container-high rounded-full px-3 py-1.5 border border-outline-variant/50">
+<button aria-label="Decrease quantity" class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-size: 18px;">remove</span>
+</button>
+<span class="font-label-lg text-label-lg text-on-surface w-6 text-center font-bold">1</span>
+<button aria-label="Increase quantity" class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+</button>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary tracking-tight">KES 31,850.00</span>
+</div>
+</div>
+</div>
+<!-- Cart Item 2 -->
+<div class="bg-surface-container border border-outline-variant/30 rounded-2xl p-4 flex flex-col sm:flex-row gap-stack-md shadow-sm relative overflow-hidden group hover:border-primary/50 transition-colors">
+<div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+<div class="w-full sm:w-32 h-32 rounded-xl overflow-hidden shrink-0 bg-surface-container-high border border-outline-variant/20">
+<img alt="Velvet Heels" class="w-full h-full object-cover" data-alt="A pair of elegant velvet stilettos resting on a dark marble pedestal. The mood is sophisticated and exclusive, lit by a single spotlight that creates deep, rich shadows. The visual style reflects a high-contrast, luxury fashion brand with a predominantly dark color scheme and subtle golden reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpO1fICnN0Q47fmfHrEyfBZziEcPB2kiyZpLAOXFBIL-safUgDKabn_WqnZfeaKkGiF-C6cMde8K2KaF6UdPwsYOvSX0wy7kOtDLVIIwpC53Hcnfc80V-GSviur_eLBcPEvTDIGegEG4Vigvc0LoAMaFwOck72koXKdRG5zwMIooF_iZpUCZoPAGy14SVSNszfVBMP8siwq0TVs2Y-yaMO5KS8p9qpVHRVxAybMhKnj-D-KBscZrvrjkzIDUdHDVDDWDYdYLwN3ZAi"/>
+</div>
+<div class="flex flex-col justify-between flex-grow py-1">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Midnight Velvet Heels</h3>
+<button aria-label="Remove item" class="text-on-surface-variant hover:text-error transition-colors p-1 rounded-full hover:bg-error/10">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Size: 38 <span class="mx-1 opacity-50">•</span> Color: Noir</p>
+</div>
+<div class="flex justify-between items-end mt-stack-md">
+<div class="flex items-center gap-3 bg-surface-container-high rounded-full px-3 py-1.5 border border-outline-variant/50">
+<button aria-label="Decrease quantity" class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-size: 18px;">remove</span>
+</button>
+<span class="font-label-lg text-label-lg text-on-surface w-6 text-center font-bold">1</span>
+<button aria-label="Increase quantity" class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+</button>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary tracking-tight">KES 49,400.00</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Order Summary Section -->
+<aside class="w-full md:w-[380px] lg:w-[420px] shrink-0 mt-stack-lg md:mt-0">
+<div class="bg-surface-container border border-outline-variant/30 rounded-2xl p-stack-md flex flex-col gap-stack-md sticky top-[100px] shadow-lg">
+<h2 class="font-headline-sm text-headline-sm text-on-surface border-b border-outline-variant/30 pb-stack-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">receipt_long</span>
+    Order Summary
+</h2>
+<div class="flex flex-col gap-4 font-body-md text-body-md pt-2">
+<div class="flex justify-between text-on-surface-variant items-center">
+<span>Subtotal</span>
+<span class="font-medium text-on-surface">KES 81,250.00</span>
+</div>
+<div class="flex justify-between text-on-surface-variant items-center">
+<span>Shipping</span>
+<span class="text-primary-fixed bg-primary/10 px-2 py-0.5 rounded text-sm font-medium">Complimentary</span>
+</div>
+<div class="flex justify-between text-on-surface-variant items-center">
+<span>Taxes (Estimated)</span>
+<span class="font-medium text-on-surface">KES 5,687.50</span>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 pt-stack-sm mt-stack-sm">
+<div class="flex justify-between items-end">
+<span class="font-body-lg text-body-lg text-on-surface font-medium">Total</span>
+<span class="font-headline-md text-headline-md text-primary tracking-tight">KES 86,937.50</span>
+</div>
+</div>
+<!-- Payment Method Highlight -->
+<div class="bg-[#1A2E1F] rounded-xl p-4 flex items-center gap-4 border border-[#43B02A]/30 mt-4 relative overflow-hidden">
+<div class="absolute right-0 top-0 w-32 h-32 bg-[#43B02A]/10 rounded-full blur-2xl -mr-16 -mt-16 pointer-events-none"></div>
+<div class="w-12 h-12 rounded-full bg-[#43B02A] flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(67,176,42,0.4)]">
+<span class="font-headline-md text-white font-bold tracking-tighter" style="line-height:1;">M</span>
+</div>
+<div class="flex-grow z-10">
+<p class="font-label-lg text-label-lg text-white font-bold tracking-wide">M-PESA</p>
+<p class="font-label-md text-label-md text-[#43B02A] mt-0.5">Secure mobile checkout</p>
+</div>
+<span class="material-symbols-outlined text-[#43B02A] z-10 text-2xl">verified</span>
+</div>
+<button class="w-full bg-primary hover:bg-primary/90 text-on-primary font-headline-sm text-headline-sm py-4 rounded-xl transition-all active:scale-95 shadow-[0px_4px_20px_rgba(107,216,203,0.3)] mt-2 flex justify-center items-center gap-2 border border-primary-fixed/50">
+<span class="material-symbols-outlined">lock</span>
+                    Secure Checkout
+                </button>
+</div>
+</aside>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-2xl bg-surface/80 backdrop-blur-xl bg-surface-container-high/80 shadow-[0px_-10px_40px_rgba(0,0,0,0.5)] flex justify-around items-center h-20 pb-safe px-4 border-t border-outline-variant/20">
+<!-- Active Tab: Cart -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1.5 hover:text-primary transition-all active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-label-md text-label-md mt-1 font-bold">Cart</span>
+</a>
+<!-- Inactive Tabs -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-label-md text-label-md mt-1">Jobs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md mt-1">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-label-md text-label-md mt-1">Insights</span>
+</a>
+</nav>
+</body></html>

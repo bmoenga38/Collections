@@ -1,0 +1,427 @@
+/* ============================================================
+   HIDDEN GEM COLLECTIONS — Design System
+   Boutique fashion ecosystem · Modern High-Contrast + Glassmorphism
+   ============================================================ */
+
+:root {
+  --transition: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* ---------- Vibrant gradient-mesh backdrop ---------- */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 40% at 12% 8%,  rgba(13,148,136,0.30) 0%, transparent 60%),
+    radial-gradient(38% 38% at 88% 4%,  rgba(244,63,94,0.20)  0%, transparent 60%),
+    radial-gradient(45% 45% at 95% 92%, rgba(234,179,8,0.16)  0%, transparent 60%),
+    radial-gradient(45% 45% at 4% 96%,  rgba(45,212,191,0.18) 0%, transparent 60%);
+  filter: saturate(1.15);
+  animation: meshDrift 22s ease-in-out infinite alternate;
+}
+@keyframes meshDrift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(2%, -2%, 0) scale(1.06); }
+  100% { transform: translate3d(-2%, 2%, 0) scale(1.03); }
+}
+html:not(.dark) body::before {
+  background:
+    radial-gradient(42% 42% at 10% 6%,  rgba(13,148,136,0.20) 0%, transparent 60%),
+    radial-gradient(38% 38% at 90% 4%,  rgba(244,63,94,0.14)  0%, transparent 60%),
+    radial-gradient(46% 46% at 96% 94%, rgba(234,179,8,0.16)  0%, transparent 60%),
+    radial-gradient(46% 46% at 4% 96%,  rgba(45,212,191,0.16) 0%, transparent 60%);
+}
+
+/* ---------- Glassmorphism ---------- */
+.glass-panel {
+  background: linear-gradient(145deg, rgba(54, 62, 88, 0.55) 0%, rgba(23, 31, 51, 0.42) 100%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 10px 40px rgba(0,0,0,0.25);
+}
+.glass-bar {
+  background: rgba(11, 19, 38, 0.62);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+html:not(.dark) .glass-panel {
+  background: linear-gradient(145deg, rgba(255,255,255,0.92) 0%, rgba(241,245,249,0.80) 100%);
+  border: 1px solid rgba(13,148,136,0.12);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 10px 30px rgba(15,23,42,0.08);
+}
+html:not(.dark) .glass-bar {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+/* ---------- Light-mode: gentle, fancy boutique ivory ---------- */
+html:not(.dark) body {
+  background-color: #f7f5f1;
+  background-image: linear-gradient(180deg, #fcfbf8 0%, #f4f1ec 100%);
+  color: #2b2f3a;
+}
+html:not(.dark) .text-on-surface { color: #2b2f3a; }
+html:not(.dark) .text-on-surface-variant { color: #797a86; }
+html:not(.dark) .bg-background { background-color: transparent; }
+html:not(.dark) .bg-surface,
+html:not(.dark) .bg-surface-dim { background-color: #ffffff; }
+html:not(.dark) .bg-surface-container-lowest { background-color: #ffffff; }
+html:not(.dark) .bg-surface-container-low { background-color: #faf8f4; }
+html:not(.dark) .bg-surface-container { background-color: #f6f3ee; }
+html:not(.dark) .bg-surface-container-high { background-color: #efeae1; }
+html:not(.dark) .bg-surface-container-highest { background-color: #e8e2d7; }
+html:not(.dark) .bg-surface-variant { background-color: #efeae1; }
+html:not(.dark) .bg-surface-bright { background-color: #fbfaf7; }
+html:not(.dark) .border-outline-variant { border-color: #e7e1d6; }
+html:not(.dark) .border-outline { border-color: #d8d1c4; }
+
+/* Soft, warm elevation in light mode */
+html:not(.dark) .product-card,
+html:not(.dark) #inv-grid > div,
+html:not(.dark) .bg-surface-container-highest {
+  box-shadow: 0 6px 22px rgba(120, 105, 70, 0.07);
+}
+html:not(.dark) .product-card:hover {
+  box-shadow: 0 18px 44px rgba(13, 148, 136, 0.16), 0 6px 18px rgba(120, 105, 70, 0.10);
+}
+html:not(.dark) .glass-bar { box-shadow: 0 4px 24px rgba(120, 105, 70, 0.06); border-bottom-color: rgba(231, 225, 214, 0.8); }
+/* Refined primary tone for light (slightly deeper for contrast on ivory) */
+html:not(.dark) .text-primary { color: #0c8378; }
+
+/* ---------- Helpers ---------- */
+.hide { display: none !important; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.no-select { user-select: none; }
+
+/* ---------- Animations ---------- */
+.fade-in { animation: fadeIn 0.35s ease both; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-fast { animation: fadeIn 0.2s ease both; }
+
+.stagger > * { animation: fadeIn 0.4s ease both; }
+.stagger > *:nth-child(1) { animation-delay: 0.02s; }
+.stagger > *:nth-child(2) { animation-delay: 0.06s; }
+.stagger > *:nth-child(3) { animation-delay: 0.10s; }
+.stagger > *:nth-child(4) { animation-delay: 0.14s; }
+.stagger > *:nth-child(5) { animation-delay: 0.18s; }
+.stagger > *:nth-child(6) { animation-delay: 0.22s; }
+.stagger > *:nth-child(7) { animation-delay: 0.26s; }
+.stagger > *:nth-child(8) { animation-delay: 0.30s; }
+
+@keyframes shimmer {
+  0%   { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+.shimmer-glow { position: relative; overflow: hidden; }
+.shimmer-glow::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(234,179,8,0.10) 50%, rgba(255,255,255,0) 100%);
+  background-size: 1000px 100%;
+  animation: shimmer 3s infinite linear;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Skeleton loading shimmer */
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.10) 37%, rgba(255,255,255,0.04) 63%);
+  background-size: 400% 100%;
+  animation: skel 1.3s ease infinite;
+}
+@keyframes skel { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+
+/* Pulse ring for live trackers */
+@keyframes pingSoft {
+  0% { box-shadow: 0 0 0 0 rgba(13,148,136,0.45); }
+  70% { box-shadow: 0 0 0 12px rgba(13,148,136,0); }
+  100% { box-shadow: 0 0 0 0 rgba(13,148,136,0); }
+}
+.live-dot { animation: pingSoft 2s infinite; }
+
+/* ---------- Toast ---------- */
+#toast-wrap {
+  position: fixed;
+  top: 80px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  display: flex; flex-direction: column; gap: 10px;
+  pointer-events: none;
+  width: max-content; max-width: 90vw;
+}
+.toast {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 500; font-size: 14px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  animation: toastIn 0.3s ease both;
+  pointer-events: auto;
+}
+.toast.success { background: #0d9488; }
+.toast.info    { background: #222a3d; border: 1px solid rgba(255,255,255,0.1); }
+.toast.warn    { background: #eab308; color: #251a00; }
+.toast.error   { background: #f43f5e; }
+.toast.leaving { animation: toastOut 0.3s ease forwards; }
+@keyframes toastIn  { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes toastOut { to { opacity: 0; transform: translateY(-20px); } }
+
+/* ---------- Drawer / modal transitions ---------- */
+.drawer-overlay { transition: opacity var(--transition); }
+.drawer-panel   { transition: transform var(--transition); }
+
+/* ---------- Cart count badge ---------- */
+.cart-badge {
+  position: absolute; top: -4px; right: -4px;
+  min-width: 18px; height: 18px; padding: 0 4px;
+  border-radius: 9999px;
+  background: #f43f5e; color: #fff;
+  font-size: 10px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid #0b1326;
+}
+html:not(.dark) .cart-badge { border-color: #f6f8fb; }
+
+/* ---------- Buttons base feedback ---------- */
+.btn-press { transition: transform 0.12s ease, box-shadow 0.2s ease, background-color 0.2s ease; }
+.btn-press:active { transform: scale(0.96); }
+
+/* ---------- Bottom-nav active pill ---------- */
+.nav-item { transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease; }
+.nav-item:active { transform: scale(0.9); }
+
+/* ---------- Product card hover ---------- */
+.product-card { transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition); }
+.product-card:hover { transform: translateY(-4px); }
+
+/* ---------- Selectable chips/sizes ---------- */
+.chip-select { transition: all 0.2s ease; }
+
+/* ---------- Range/qty steppers ---------- */
+.qty-btn { transition: color 0.15s ease, background-color 0.15s ease; }
+
+/* ---------- M-Pesa STK modal ---------- */
+.mpesa-spinner {
+  width: 56px; height: 56px;
+  border: 4px solid rgba(67,176,42,0.25);
+  border-top-color: #43B02A;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Bar chart grow ---------- */
+.bar-grow { transition: height 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* ---------- Page scroll lock ---------- */
+body.lock { overflow: hidden; }
+
+/* ---------- Safe area for mobile nav ---------- */
+.pb-safe { padding-bottom: calc(env(safe-area-inset-bottom) + 8px); }
+
+/* ---------- Image fade-in on load ---------- */
+img.lazy-img { opacity: 0; transition: opacity 0.5s ease; }
+img.lazy-img.loaded { opacity: 1; }
+
+/* ---------- Empty states ---------- */
+.empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 64px 24px; }
+
+/* ============================================================
+   VIBRANT POLISH LAYER
+   ============================================================ */
+
+/* Brand mark → gradient gem */
+#top-bar span.bg-primary {
+  background-image: linear-gradient(135deg, #2dd4bf 0%, #0d9488 55%, #0ea5e9 100%) !important;
+  box-shadow: 0 4px 14px rgba(13,148,136,0.45);
+}
+
+/* Primary CTA buttons → gradient + glow */
+button.bg-primary.text-white,
+a.bg-primary.text-white {
+  background-image: linear-gradient(135deg, #14b8a6 0%, #0d9488 60%, #0f766e 100%);
+  box-shadow: 0 6px 22px rgba(13,148,136,0.42);
+}
+button.bg-primary.text-white:hover,
+a.bg-primary.text-white:hover {
+  box-shadow: 0 10px 30px rgba(13,148,136,0.55);
+  filter: brightness(1.06);
+}
+
+/* Tertiary / Buy-now → champagne gradient glow */
+button.bg-tertiary,
+a.bg-tertiary {
+  background-image: linear-gradient(135deg, #fbbf24 0%, #eab308 60%, #d97706 100%);
+  box-shadow: 0 6px 22px rgba(234,179,8,0.38);
+}
+
+/* M-Pesa green button extra pop */
+button[style*="43B02A"], .mpesa-green {
+  box-shadow: 0 6px 22px rgba(67,176,42,0.45);
+}
+
+/* Hero / page headline → gradient text */
+#view-root > section > header > h2.font-display,
+#view-root > section > h2.font-display,
+#view-root > section > header > h1.font-display,
+#view-root > section > h1.font-display {
+  background: linear-gradient(100deg, #6bd8cb 0%, #2dd4bf 35%, #dae2fd 75%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  width: max-content;
+  max-width: 100%;
+}
+html:not(.dark) #view-root > section > header > h2.font-display,
+html:not(.dark) #view-root > section > h2.font-display,
+html:not(.dark) #view-root > section > header > h1.font-display,
+html:not(.dark) #view-root > section > h1.font-display {
+  background: linear-gradient(100deg, #0c8378 0%, #14b8a6 38%, #2b2f3a 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Price accents glow subtly */
+.text-primary { text-shadow: 0 0 1px rgba(13,148,136,0.0); }
+
+/* Badges → vivid + soft glow */
+.cart-badge {
+  background: linear-gradient(135deg, #fb7185, #f43f5e);
+  box-shadow: 0 2px 8px rgba(244,63,94,0.55);
+}
+[class*="bg-tertiary"]:not(button):not(a) { /* gold pills */ }
+
+/* Product cards → vibrant lift + colored glow on hover */
+.product-card:hover {
+  box-shadow: 0 18px 45px rgba(13,148,136,0.22), 0 6px 18px rgba(0,0,0,0.30);
+  border-color: rgba(45,212,191,0.55) !important;
+}
+.product-card .material-symbols-outlined { transition: transform 0.3s ease; }
+
+/* Category bento tiles → richer gradient veil + glow on hover */
+.cat-tile { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+.cat-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(13,148,136,0.28);
+}
+
+/* Bottom nav active pill → gradient glow */
+#bottom-nav .nav-item.text-primary {
+  background: linear-gradient(135deg, rgba(45,212,191,0.20), rgba(13,148,136,0.12)) !important;
+  box-shadow: inset 0 0 0 1px rgba(45,212,191,0.30);
+}
+
+/* Desktop active tab gradient */
+#desktop-nav .desk-tab.bg-primary {
+  background-image: linear-gradient(135deg, #14b8a6, #0d9488);
+  box-shadow: 0 4px 14px rgba(13,148,136,0.4);
+}
+
+/* Chips selected → gradient */
+.cat-chip.bg-primary, .inv-chip.bg-primary, .job-tab.bg-primary,
+.size-btn.bg-primary, .role-btn.bg-primary, .add-cat.bg-primary {
+  background-image: linear-gradient(135deg, #14b8a6, #0d9488);
+}
+
+/* Live tracker glow ring brighter */
+.live-dot { box-shadow: 0 0 0 0 rgba(45,212,191,0.5); }
+
+/* Toasts richer */
+.toast.success { background: linear-gradient(135deg, #14b8a6, #0d9488); }
+.toast.warn    { background: linear-gradient(135deg, #fbbf24, #eab308); }
+.toast.error   { background: linear-gradient(135deg, #fb7185, #f43f5e); }
+
+/* Section headline accent underline shimmer (optional flair) */
+.glass-panel { transition: box-shadow 0.3s ease, transform 0.3s ease; }
+
+/* AI assistant gradient border breathes */
+@keyframes hueShift { 0%{filter:hue-rotate(0deg)} 100%{filter:hue-rotate(18deg)} }
+.bg-gradient-to-r.from-primary\/30 { animation: hueShift 6s ease-in-out infinite alternate; }
+
+/* ============================================================
+   SUPPORT / LIVE CHAT
+   ============================================================ */
+#chat-widget { transition: transform var(--transition), opacity var(--transition); }
+#chat-widget.closing { transform: translateY(20px); opacity: 0; }
+
+/* Chat message bubbles */
+.chat-msg { max-width: 82%; padding: 10px 14px; font-size: 14px; line-height: 1.45; animation: fadeIn 0.25s ease both; }
+.chat-msg.bot {
+  align-self: flex-start;
+  background: #222a3d;
+  color: #dae2fd;
+  border-radius: 16px 16px 16px 4px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.chat-msg.me {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #14b8a6, #0d9488);
+  color: #fff;
+  border-radius: 16px 16px 4px 16px;
+  box-shadow: 0 4px 14px rgba(13,148,136,0.35);
+}
+.chat-msg .chat-time { display: block; font-size: 10px; opacity: 0.6; margin-top: 4px; }
+.chat-msg a { color: inherit; text-decoration: underline; font-weight: 600; }
+
+html:not(.dark) .chat-msg.bot { background: #ffffff; color: #0f172a; border-color: #e2e8f0; }
+
+/* Quick-reply chips */
+.chat-chip {
+  font-size: 12px; font-weight: 500;
+  padding: 7px 14px; border-radius: 9999px;
+  background: rgba(13,148,136,0.12);
+  color: #2dd4bf;
+  border: 1px solid rgba(45,212,191,0.30);
+  transition: background 0.2s ease, transform 0.12s ease;
+}
+.chat-chip:hover { background: rgba(13,148,136,0.22); }
+.chat-chip:active { transform: scale(0.95); }
+html:not(.dark) .chat-chip { color: #0d9488; }
+
+/* Typing indicator */
+.chat-typing { display: inline-flex; gap: 4px; align-items: center; }
+.chat-typing span {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: currentColor; opacity: 0.5;
+  animation: typingBounce 1.2s infinite ease-in-out;
+}
+.chat-typing span:nth-child(2) { animation-delay: 0.2s; }
+.chat-typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+
+/* Help FAB hides while chat open */
+#help-fab { transition: transform 0.2s ease, opacity 0.2s ease; }
+#help-fab.hide-fab { transform: scale(0); opacity: 0; pointer-events: none; }
+
+/* FAQ accordion */
+.faq-item summary { list-style: none; cursor: pointer; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary .faq-chevron { transition: transform 0.25s ease; }
+.faq-item[open] summary .faq-chevron { transform: rotate(180deg); }
+.faq-item[open] summary { color: #2dd4bf; }
+html:not(.dark) .faq-item[open] summary { color: #0d9488; }
+

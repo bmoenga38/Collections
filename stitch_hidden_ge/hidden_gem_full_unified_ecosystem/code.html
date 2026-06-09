@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hidden Gem Collections</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-bright": "#31394d",
+                        "on-primary": "#003732",
+                        "surface-dim": "#0b1326",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed": "#40000d",
+                        "outline-variant": "#3d4947",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#89f5e7",
+                        "on-background": "#dae2fd",
+                        "on-secondary-fixed-variant": "#92002a",
+                        "on-tertiary-fixed": "#251a00",
+                        "tertiary": "#f7be1d",
+                        "inverse-surface": "#dae2fd",
+                        "tertiary-fixed": "#ffdf9a",
+                        "surface-container": "#171f33",
+                        "secondary-fixed-dim": "#ffb2b7",
+                        "inverse-on-surface": "#283044",
+                        "on-primary-container": "#00302b",
+                        "background": "#0b1326",
+                        "surface-container-highest": "#2d3449",
+                        "outline": "#879391",
+                        "primary": "#6bd8cb",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#f7be1d",
+                        "surface-variant": "#2d3449",
+                        "inverse-primary": "#006a61",
+                        "on-primary-fixed": "#00201d",
+                        "surface-tint": "#6bd8cb",
+                        "on-error": "#690005",
+                        "on-secondary": "#67001b",
+                        "on-surface-variant": "#bcc9c6",
+                        "surface-container-high": "#222a3d",
+                        "on-surface": "#dae2fd",
+                        "secondary": "#ffb2b7",
+                        "on-tertiary": "#3f2e00",
+                        "on-primary-fixed-variant": "#005049",
+                        "surface": "#0b1326",
+                        "surface-container-low": "#131b2e",
+                        "primary-container": "#29a195",
+                        "on-tertiary-container": "#372700",
+                        "on-secondary-container": "#ffc2c4",
+                        "secondary-fixed": "#ffdadb",
+                        "surface-container-lowest": "#060e20",
+                        "tertiary-container": "#b68a00",
+                        "on-tertiary-fixed-variant": "#5a4300",
+                        "secondary-container": "#b50036"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        "margin-mobile": "24px",
+                        "stack-sm": "8px",
+                        "gutter": "16px",
+                        "stack-lg": "32px",
+                        "margin-desktop": "64px",
+                        "stack-md": "16px",
+                        "unit": "4px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Space Grotesk"],
+                        "headline-lg": ["Space Grotesk"],
+                        "headline-xl": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "label-md": ["Space Grotesk"],
+                        "headline-sm": ["Space Grotesk"],
+                        "label-lg": ["Space Grotesk"],
+                        "headline-lg-mobile": ["Space Grotesk"],
+                        "body-lg": ["Space Grotesk"]
+                    },
+                    fontSize: {
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "700" }],
+                        "headline-xl": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "700" }],
+                        "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+                        "headline-sm": ["20px", { lineHeight: "28px", fontWeight: "700" }],
+                        "label-lg": ["14px", { lineHeight: "20px", fontWeight: "500" }],
+                        "headline-lg-mobile": ["28px", { lineHeight: "36px", fontWeight: "700" }],
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Space Grotesk', sans-serif; }
+        .glass-panel {
+            background: rgba(45, 52, 73, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .hide { display: none !important; }
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-24 selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 sticky z-50 bg-surface/60 dark:bg-surface-dim/60 backdrop-blur-xl shadow-sm flex justify-between items-center px-margin-mobile md:px-margin-desktop py-stack-sm transition-all" id="top-app-bar">
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-variant/50 transition-colors" id="menu-btn">
+<span class="material-symbols-outlined text-on-surface">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-md md:text-headline-md tracking-tighter text-on-surface dark:text-on-surface">HIDDEN GEM</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-variant/50 transition-colors" id="theme-toggle">
+<span class="material-symbols-outlined text-on-surface" id="theme-icon">light_mode</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border-2 border-primary">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAARAox7M2r0qNGraU96NIBWVZuL18nTqk0NC4-9-bUdDjqAr_Pxwnd3LL49I_C46fq_xcpI37Ixu77A59gH09H2nq5qOJLhcUSlawyZ5nnfgXk2brl96od0xEs3r9QQtHB3dp4Ox1qU-b01EF84aoK1idUui334WgcdyDUWvKmhr8rqIhfkMglfUussRS1haanH5sAigyN5yF3FcxH5yXaweXlprzr2OQYNRpVlZcqLxiuq1uHmXXYnWdemrqRCrTFOxbMN4KuXD_f"/>
+</div>
+</div>
+</header>
+<!-- NavigationDrawer Overlay -->
+<div class="fixed inset-0 bg-black/50 z-[60] hidden transition-opacity duration-300 opacity-0 backdrop-blur-sm" id="nav-drawer-overlay"></div>
+<!-- NavigationDrawer -->
+<aside class="fixed top-0 left-0 h-full w-80 rounded-r-xl bg-surface-container-high dark:bg-surface-container-highest shadow-xl z-[70] transform -translate-x-full transition-transform duration-300 flex flex-col p-stack-md" id="nav-drawer">
+<div class="flex items-center justify-between mb-stack-lg border-b border-outline-variant/30 pb-stack-md">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="Active User Role Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT_RCem_x1nkCVzBH2596bh3iCJsP590SzKseAi8XLD9WxF-_Q4vIaV8jWsz0ujudU_wAN13MKdQSkNPrT4XMbA_h9jE7o9yK6EhN8cvFk3RvU0LCHS6NT9b5BQi7h_oTlx_aUkOQha5nTqqafCD47dYtzz2VfsvqeJbxIFn4_LhnUXVHPPzdWkPZEd0ITX0i7dKxZBDJBqdZdA4zSJoxghrblgHyWLnMZviSmvezBJu1HAv61m4lGViiUBC-e7mQBL7TXHaz1gzjO"/>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Role Switcher</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">Switch your workspace</p>
+</div>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-variant transition-colors" id="close-drawer-btn">
+<span class="material-symbols-outlined text-on-surface-variant">close</span>
+</button>
+</div>
+<nav class="flex flex-col gap-2 font-label-lg text-label-lg" id="role-nav">
+<button class="flex items-center gap-4 px-4 py-3 rounded-full transition-all duration-300 bg-primary-container text-on-primary-container role-btn" data-role="customer">
+<span class="material-symbols-outlined">person</span>
+<span>Customer View</span>
+</button>
+<button class="flex items-center gap-4 px-4 py-3 rounded-full transition-all duration-300 text-on-surface-variant hover:bg-surface-variant role-btn" data-role="rider">
+<span class="material-symbols-outlined">local_shipping</span>
+<span>Rider View</span>
+</button>
+<button class="flex items-center gap-4 px-4 py-3 rounded-full transition-all duration-300 text-on-surface-variant hover:bg-surface-variant role-btn" data-role="attendant">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>Attendant View</span>
+</button>
+<button class="flex items-center gap-4 px-4 py-3 rounded-full transition-all duration-300 text-on-surface-variant hover:bg-surface-variant role-btn" data-role="manager">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+<span>Manager View</span>
+</button>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="px-margin-mobile md:px-margin-desktop py-stack-lg max-w-[1440px] mx-auto">
+<!-- 1. CUSTOMER VIEW -->
+<section class="role-view fade-in" id="view-customer">
+<header class="mb-stack-lg">
+<h2 class="font-headline-xl text-headline-xl text-on-surface mb-2">Good Morning, Sarah.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Discover the rare finds curated for you today.</p>
+</header>
+<!-- Category Grid (Bento) -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-stack-lg">
+<div class="col-span-2 md:col-span-2 row-span-2 rounded-2xl overflow-hidden relative group cursor-pointer aspect-square md:aspect-auto h-full">
+<img alt="High-end fashion editorial shot featuring an elegant flowing dress. The setting is a minimalist studio with soft, directional lighting highlighting the fabric's texture. The color palette is muted with deep blacks, crisp whites, and a pop of vibrant emerald green. The mood is sophisticated and exclusive." class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="High-end fashion editorial shot featuring an elegant flowing dress. The setting is a minimalist studio with soft, directional lighting highlighting the fabric's texture. The color palette is muted with deep blacks, crisp whites, and a pop of vibrant emerald green. The mood is sophisticated and exclusive." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABfYnRPac9HXXKN3znYt_8wqiK4cA3pMf5VfZYx1tlekK1MHXSLUWHyHV1VL_80K5ZwfmnO5YAHPAsMhcKogCKiCAHftSMZxuRaKSz-QwbfSJnLY33E2Q9FUWl727awsnJXJhyM7d3mwryM1F_5TeDB7WBQ1dAE7NAQKit6hYTcy05CNzzmAsuSXZvmQUtSdE6908idqCPZf5ACq91ztzffMezOLQN9Bz6OrSdYfvmvmPOWxsB7pFLw-4_w0otwFzl4UjoDtH2m9Aa"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
+<span class="bg-tertiary text-on-tertiary font-label-md text-label-md px-3 py-1 rounded-full w-max mb-2">New Arrival</span>
+<h3 class="font-headline-md text-headline-md text-white">Dresses</h3>
+</div>
+</div>
+<div class="rounded-2xl overflow-hidden relative group cursor-pointer aspect-square">
+<img alt="A pair of luxury designer heels placed on a sleek marble surface. The lighting is dramatic, casting sharp shadows that emphasize the shoe's silhouette. The overall aesthetic is clean, modern, and premium, utilizing a dark background with subtle gold accents." class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A pair of luxury designer heels placed on a sleek marble surface. The lighting is dramatic, casting sharp shadows that emphasize the shoe's silhouette. The overall aesthetic is clean, modern, and premium, utilizing a dark background with subtle gold accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7sh48Q9MzGQ9Ke9tAuVFXoFNqWU_CIg0dLwUtsdB51ThJw963jeq0PGZffiaNAa9pnDTVZyeBDEqxa64KCsFS8cpT5i-_0g_RdqwEHne5I4OxZasNrJDHcesRYL0_EDD4s7QybxHoOSbr9ohOkZS-HIAfPQDR8NT_APU3PIbAtFDSh_IyAJ0GmesGcGddIJbbOg5xUrKJ4Wbiye1aBHJo5Jcx_xIhQj5efMVwwABsMqQa0RfDaR48sdwtcshqnbPrkvaQN2YmI6_x"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-4">
+<h3 class="font-headline-sm text-headline-sm text-white">Shoes</h3>
+</div>
+</div>
+<div class="rounded-2xl overflow-hidden relative group cursor-pointer aspect-square bg-surface-container-high flex flex-col justify-center items-center p-4">
+<span class="material-symbols-outlined text-4xl text-primary mb-2">diamond</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface text-center">Accessories</h3>
+</div>
+<div class="col-span-2 md:col-span-2 rounded-2xl overflow-hidden relative group cursor-pointer h-48 md:h-full">
+<img alt="A stylish leather handbag presented against a dark, moody backdrop. Soft, diffused lighting gently wraps around the bag, highlighting the premium leather texture. The scene is minimalist, focusing entirely on the accessory with a luxurious, boutique feel." class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A stylish leather handbag presented against a dark, moody backdrop. Soft, diffused lighting gently wraps around the bag, highlighting the premium leather texture. The scene is minimalist, focusing entirely on the accessory with a luxurious, boutique feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkEEtpcOoh-yqYQ_RkltR7-UA4g5_JvhyNmWd8KJYygSMPM9luqkA1uGZ7rXEOZpAP-Whrb-EmvP4bxNGQWZitpALRUUqhSNtpPCrcQu7ficbhg55Er1RzUYebLUyZ2W9ZhS70eHT2_WjGAMbsV2yg8IPSwtfeC95U8nr5uuUSQPPPLaxTBPJ6fL7yPRcegtqrNRo15Sjv94gN8zMCBSZCirNu2UqvR9aHgTui8CyM-g7ZlA5xxuE1KNdtnIpzG89C0l8WE-5bblzE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-4">
+<h3 class="font-headline-sm text-headline-sm text-white">Bags</h3>
+</div>
+</div>
+</div>
+<!-- Flash Sale -->
+<div class="mb-stack-lg">
+<div class="flex justify-between items-end mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface">Flash Sale <span class="text-secondary ml-2 animate-pulse">● Live</span></h3>
+<div class="font-label-md text-label-md text-on-surface-variant bg-surface-container py-1 px-3 rounded-full border border-outline-variant/30">
+                        Ends in: <span class="text-primary font-bold">02:14:59</span>
+</div>
+</div>
+<div class="glass-panel rounded-2xl p-4 flex flex-col md:flex-row gap-6 shadow-[0px_10px_30px_rgba(0,0,0,0.1)]">
+<div class="w-full md:w-1/3 aspect-[4/5] rounded-xl overflow-hidden relative">
+<img alt="A vibrant emerald green silk blouse showcased on a mannequin. The backdrop is a deep charcoal grey, providing high contrast that makes the green pop. The lighting is studio quality, emphasizing the shine and drape of the silk fabric." class="w-full h-full object-cover" data-alt="A vibrant emerald green silk blouse showcased on a mannequin. The backdrop is a deep charcoal grey, providing high contrast that makes the green pop. The lighting is studio quality, emphasizing the shine and drape of the silk fabric." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpV7YiGUKNqHu2HTitx6aI705NLTvGybRdNtFJ44-FXmu9OR9zHCnc9IzAgvbcX-6k5Ch5X-g12gS-nCgF-pcXhyz1R4xCmZ6SYRMGJ1j5T5QN4jA2ddHbsSItd9VXv7xeVNwP2-9jrBshaB5Fj68UiWOcasso9XE5pW2PPk4jIxYQjIi_5tKDfp5a_jsvwJFp3s918Sb5Cja2g5Dl5y07xwxHrSQnBd1xCqH9fp_rnXX2dUftdZALdROT1MuKpb2R78YbMAdB-CdE"/>
+<div class="absolute top-2 left-2 bg-secondary text-on-secondary font-label-md text-label-md px-2 py-1 rounded-full">
+                            -40%
+                        </div>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-2">Emerald Silk Blouse</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">A luxurious pure silk blouse perfect for evening wear. Limited pieces remaining.</p>
+<div class="flex gap-4 items-baseline mb-6">
+<span class="font-headline-md text-headline-md text-primary">KSh 4,500</span>
+<span class="font-body-md text-body-md text-on-surface-variant line-through">KSh 7,500</span>
+</div>
+<!-- Variants -->
+<div class="mb-4">
+<span class="font-label-md text-label-md text-on-surface-variant block mb-2">Size</span>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center font-label-md text-label-md hover:border-primary transition-colors">S</button>
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-md text-label-md font-bold">M</button>
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center font-label-md text-label-md hover:border-primary transition-colors">L</button>
+</div>
+</div>
+</div>
+<button class="w-full py-4 bg-primary text-on-primary font-label-lg text-label-lg rounded-xl hover:bg-primary-container transition-colors shadow-lg active:scale-95 flex justify-center items-center gap-2">
+<span class="material-symbols-outlined">shopping_bag</span> Add to Cart
+                        </button>
+</div>
+</div>
+</div>
+<!-- Logistics Tracker -->
+<div class="mb-stack-lg">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Active Delivery</h3>
+<div class="glass-panel rounded-2xl p-6 border-l-4 border-l-primary">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface mb-1">Order #HDN-892</h4>
+<p class="font-label-md text-label-md text-primary">Arriving Today</p>
+</div>
+<div class="text-right">
+<span class="bg-surface-container px-3 py-1 rounded-full font-label-md text-label-md text-on-surface-variant border border-outline-variant/30 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-green-400">payments</span> M-Pesa Confirmed
+                            </span>
+</div>
+</div>
+<div class="relative pl-6 space-y-6">
+<!-- Line -->
+<div class="absolute left-[11px] top-2 bottom-2 w-0.5 bg-surface-container-highest"></div>
+<!-- Steps -->
+<div class="relative z-10 flex gap-4">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center mt-0.5 shadow-[0_0_10px_rgba(107,216,203,0.5)]">
+<span class="material-symbols-outlined text-[12px] text-on-primary font-bold">check</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Dispatched</p>
+<p class="font-label-md text-label-md text-on-surface-variant">09:15 AM - Hub HQ</p>
+</div>
+</div>
+<div class="relative z-10 flex gap-4">
+<div class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center mt-0.5 animate-pulse">
+<div class="w-2 h-2 bg-on-primary rounded-full"></div>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Out for Delivery</p>
+<p class="font-label-md text-label-md text-primary">Rider David is approaching Ruaka</p>
+</div>
+</div>
+<div class="relative z-10 flex gap-4 opacity-50">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest border border-outline flex items-center justify-center mt-0.5"></div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Delivered</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Pending</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Assistant -->
+<div class="glass-panel rounded-2xl p-1 bg-gradient-to-r from-primary/20 via-surface-container to-secondary/20">
+<div class="bg-surface-dim rounded-xl p-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-primary mb-1">AI Styling Assistant</p>
+<p class="font-body-md text-body-md text-on-surface text-sm">"Looking for something to match those heels?"</p>
+</div>
+<button class="p-2 rounded-full border border-outline-variant hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-on-surface">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- 2. RIDER VIEW -->
+<section class="role-view hide fade-in" id="view-rider">
+<header class="mb-stack-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Fleet Dashboard</h2>
+<div class="flex gap-4 mt-4">
+<div class="glass-panel rounded-xl p-4 flex-1 border border-primary/20">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Active Deliveries</p>
+<p class="font-headline-lg text-headline-lg text-primary">4</p>
+</div>
+<div class="glass-panel rounded-xl p-4 flex-1 border border-outline-variant/30">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Cash Balance</p>
+<p class="font-headline-lg text-headline-lg text-on-surface">KSh 12K</p>
+</div>
+</div>
+</header>
+<h3 class="font-label-lg text-label-lg text-on-surface-variant mb-4 uppercase tracking-widest">Next Stop</h3>
+<!-- Job Card -->
+<div class="glass-panel rounded-2xl p-5 mb-stack-lg border border-outline-variant/30 shadow-[0px_5px_20px_rgba(0,0,0,0.2)]">
+<div class="flex justify-between items-start mb-4 border-b border-outline-variant/30 pb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface">person</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Mary Wanjiku</h4>
+<p class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">call</span> 0712 345 678
+                            </p>
+</div>
+</div>
+<span class="bg-secondary/20 text-secondary px-3 py-1 rounded-full font-label-md text-label-md border border-secondary/30">Cash on Delivery</span>
+</div>
+<div class="mb-6 flex gap-3">
+<span class="material-symbols-outlined text-primary mt-1">location_on</span>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Joyland Apartments, Block C</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Limuru Road, Ruaka</p>
+</div>
+</div>
+<!-- OTP Gate -->
+<div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant border-dashed">
+<p class="font-label-md text-label-md text-on-surface text-center mb-3">Customer Handover Verification</p>
+<div class="flex justify-center gap-2 mb-4">
+<input class="w-12 h-14 rounded-lg bg-surface text-center font-headline-md text-headline-md text-on-surface border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" maxlength="1" type="text"/>
+<input class="w-12 h-14 rounded-lg bg-surface text-center font-headline-md text-headline-md text-on-surface border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" maxlength="1" type="text"/>
+<input class="w-12 h-14 rounded-lg bg-surface text-center font-headline-md text-headline-md text-on-surface border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" maxlength="1" type="text"/>
+<input class="w-12 h-14 rounded-lg bg-surface text-center font-headline-md text-headline-md text-on-surface border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" maxlength="1" type="text"/>
+</div>
+<button class="w-full py-3 bg-surface-bright text-on-surface font-label-lg text-label-lg rounded-lg hover:bg-surface-variant transition-colors flex justify-center items-center gap-2 border border-outline-variant/50">
+<span class="material-symbols-outlined">lock</span> Verify Handover
+                    </button>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-4 bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-xl flex justify-center items-center gap-2 hover:opacity-90">
+<span class="material-symbols-outlined">directions</span> Navigate
+                </button>
+<button class="p-4 bg-surface-container-high text-on-surface rounded-xl border border-outline-variant hover:bg-surface-variant">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</section>
+<!-- 3. ATTENDANT VIEW -->
+<section class="role-view hide fade-in" id="view-attendant">
+<header class="mb-stack-lg flex justify-between items-end">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-1">Inventory Hub</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">Store HQ • Westlands</p>
+</div>
+<button class="bg-primary text-on-primary p-3 rounded-full shadow-lg hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">add</span>
+</button>
+</header>
+<!-- Alerts -->
+<div class="bg-error-container/20 border border-error/30 rounded-xl p-4 mb-stack-lg flex items-start gap-3">
+<span class="material-symbols-outlined text-error mt-0.5">warning</span>
+<div>
+<h4 class="font-label-lg text-label-lg text-error">Low Stock Alert</h4>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">Velvet Evening Gowns (Black, Size M) are down to 2 units.</p>
+</div>
+</div>
+<!-- Publish Form (Bento Style) -->
+<div class="glass-panel rounded-2xl p-6 border border-outline-variant/30">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4 border-b border-outline-variant/30 pb-2">Publish New Item</h3>
+<form class="space-y-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Product Name</label>
+<input class="w-full bg-surface-container border-b-2 border-outline-variant focus:border-primary px-3 py-2 text-on-surface font-body-md text-body-md outline-none transition-colors rounded-t-md" placeholder="e.g. Vintage Leather Jacket" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Price (KSh)</label>
+<input class="w-full bg-surface-container border-b-2 border-outline-variant focus:border-primary px-3 py-2 text-on-surface font-body-md text-body-md outline-none transition-colors rounded-t-md" placeholder="0.00" type="number"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Category</label>
+<input class="w-full bg-surface-container border-b-2 border-outline-variant focus:border-primary px-3 py-2 text-on-surface font-body-md text-body-md outline-none transition-colors rounded-t-md" placeholder="e.g. Clothing" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Variants (Sizes/Colors)</label>
+<input class="w-full bg-surface-container border-b-2 border-outline-variant focus:border-primary px-3 py-2 text-on-surface font-body-md text-body-md outline-none transition-colors rounded-t-md" placeholder="e.g. S, M, L" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Shelf Count</label>
+<input class="w-full bg-surface-container border-b-2 border-outline-variant focus:border-primary px-3 py-2 text-on-surface font-body-md text-body-md outline-none transition-colors rounded-t-md" placeholder="0" type="number"/>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant/30 mt-6 flex justify-end gap-3">
+<button class="px-6 py-2 text-primary font-label-lg text-label-lg hover:bg-primary/10 rounded-lg transition-colors" type="button">Save Draft</button>
+<button class="px-6 py-2 bg-primary text-on-primary font-label-lg text-label-lg rounded-lg shadow-md hover:bg-primary-container transition-colors" type="button">Publish Live</button>
+</div>
+</form>
+</div>
+</section>
+<!-- 4. MANAGER VIEW -->
+<section class="role-view hide fade-in" id="view-manager">
+<header class="mb-stack-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-1">Manager Overview</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">Today's Performance</p>
+</header>
+<!-- Financials -->
+<div class="grid grid-cols-2 gap-4 mb-stack-lg">
+<div class="glass-panel rounded-xl p-5 border border-primary/20 bg-gradient-to-br from-surface-container to-surface-dim">
+<div class="flex justify-between items-start mb-2">
+<span class="material-symbols-outlined text-primary">account_balance_wallet</span>
+<span class="text-xs font-bold text-green-400 bg-green-400/10 px-2 py-0.5 rounded-full">+12%</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Gross Revenue</p>
+<p class="font-headline-sm text-headline-sm text-on-surface">KSh 142,500</p>
+</div>
+<div class="glass-panel rounded-xl p-5 border border-outline-variant/30">
+<div class="flex justify-between items-start mb-2">
+<span class="material-symbols-outlined text-secondary">shopping_cart</span>
+<span class="text-xs font-bold text-on-surface-variant bg-surface-variant px-2 py-0.5 rounded-full">Steady</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Orders</p>
+<p class="font-headline-sm text-headline-sm text-on-surface">48</p>
+</div>
+</div>
+<!-- Transaction Tickers -->
+<h3 class="font-label-lg text-label-lg text-on-surface-variant mb-3">Live Transactions</h3>
+<div class="glass-panel rounded-xl border border-outline-variant/30 p-4 mb-stack-lg space-y-3">
+<div class="flex justify-between items-center border-b border-outline-variant/30 pb-2">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Order #892 - Joyland Apts</p>
+<p class="font-label-md text-label-md text-on-surface-variant">M-Pesa • 2 mins ago</p>
+</div>
+<p class="font-label-lg text-label-lg text-primary">+KSh 4,500</p>
+</div>
+<div class="flex justify-between items-center">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Order #891 - Westlands</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Card • 15 mins ago</p>
+</div>
+<p class="font-label-lg text-label-lg text-primary">+KSh 12,000</p>
+</div>
+</div>
+<!-- Map / Tracking (Placeholder via bento layout) -->
+<div class="mb-stack-lg">
+<h3 class="font-label-lg text-label-lg text-on-surface-variant mb-3">Live Fleet Tracking</h3>
+<div class="rounded-2xl overflow-hidden relative h-48 border border-outline-variant/30">
+<img alt="A highly stylized, dark-mode digital map interface centered on Nairobi, Kenya. The roads are rendered in subtle greys, while main arteries glow slightly. Several glowing emerald green dots represent active delivery riders moving across areas like Ruaka and Westlands. The aesthetic is high-tech, clean, and utilitarian." class="w-full h-full object-cover opacity-60" data-alt="A highly stylized, dark-mode digital map interface centered on Nairobi, Kenya. The roads are rendered in subtle greys, while main arteries glow slightly. Several glowing emerald green dots represent active delivery riders moving across areas like Ruaka and Westlands. The aesthetic is high-tech, clean, and utilitarian." data-location="Nairobi, Kenya Map Interface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1djuxcxu9898FB2AidvwSUBxRl5EN2MbJ8sM5HkUh5-0aAXQKwftsWBN4VoqCnbAQci1pgbaJDmWZUyktLXSeDQrqOm7ap5AAh7187wP8jkzInsSJFIMi-QwE77u1IAiOIq5BUIc7hNudHrMhaIiYJIfIyR4w8sKcnwlFiZSmh7QG-f8ldxia5d1ZMLjQWdyGSQOzAf1Od1hVRnOvmWhfWTQudCPxdLMfLPaDuLIMfUk_cHRQ7k2acGOsMCcTE-AFAOaXGUd12aAp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim to-transparent flex items-end p-4">
+<div class="flex gap-2">
+<span class="flex items-center gap-1 bg-surface/80 backdrop-blur text-on-surface font-label-md px-2 py-1 rounded border border-outline-variant/50"><div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div> Ruaka (2)</span>
+<span class="flex items-center gap-1 bg-surface/80 backdrop-blur text-on-surface font-label-md px-2 py-1 rounded border border-outline-variant/50"><div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div> Kilimani (1)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Predictive Insights -->
+<div class="glass-panel rounded-2xl p-5 border border-tertiary/30 bg-tertiary/5 relative overflow-hidden">
+<div class="absolute -right-4 -top-4 text-tertiary opacity-10">
+<span class="material-symbols-outlined text-9xl">insights</span>
+</div>
+<div class="relative z-10 flex gap-4">
+<div class="mt-1">
+<span class="material-symbols-outlined text-tertiary">lightbulb</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">AI Insight: Deadstock Risk</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Engagement for 'Red Leather Handbags' has dropped 60% this week compared to category average. Consider initiating a flash sale or WhatsApp broadcast coupon.</p>
+<button class="bg-surface text-on-surface border border-outline-variant hover:border-tertiary font-label-md text-label-md px-4 py-2 rounded-lg transition-colors">Review Strategy</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Visible on Mobile, Hidden on Desktop) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 rounded-t-xl bg-surface/60 dark:bg-surface-dim/60 backdrop-blur-xl shadow-[0px_-10px_30px_rgba(0,0,0,0.1)] flex justify-around items-center px-margin-mobile pb-6 pt-2">
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container rounded-2xl px-stack-md py-unit active:scale-95 transition-transform nav-item" data-target="home" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 rounded-xl px-stack-md py-unit active:scale-95 transition-transform nav-item" data-target="cart" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-label-md text-label-md">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 rounded-xl px-stack-md py-unit active:scale-95 transition-transform nav-item" data-target="jobs" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-md text-label-md">Jobs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 rounded-xl px-stack-md py-unit active:scale-95 transition-transform nav-item" data-target="inventory" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 rounded-xl px-stack-md py-unit active:scale-95 transition-transform nav-item" data-target="insights" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Insights</span>
+</a>
+</nav>
+<script>
+        // Drawer Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const drawer = document.getElementById('nav-drawer');
+        const overlay = document.getElementById('nav-drawer-overlay');
+        const closeBtn = document.getElementById('close-drawer-btn');
+
+        function openDrawer() {
+            overlay.classList.remove('hidden');
+            // Small delay to allow display:block to apply before animating opacity
+            setTimeout(() => {
+                overlay.classList.remove('opacity-0');
+                drawer.classList.remove('-translate-x-full');
+            }, 10);
+        }
+
+        function closeDrawer() {
+            overlay.classList.add('opacity-0');
+            drawer.classList.add('-translate-x-full');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+            }, 300); // match duration
+        }
+
+        menuBtn.addEventListener('click', openDrawer);
+        closeBtn.addEventListener('click', closeDrawer);
+        overlay.addEventListener('click', closeDrawer);
+
+        // Role Switching Logic
+        const roleBtns = document.querySelectorAll('.role-btn');
+        const views = document.querySelectorAll('.role-view');
+
+        roleBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const targetRole = btn.getAttribute('data-role');
+
+                // Update Buttons Visual State
+                roleBtns.forEach(b => {
+                    b.classList.remove('bg-primary-container', 'text-on-primary-container');
+                    b.classList.add('text-on-surface-variant', 'hover:bg-surface-variant');
+                });
+                btn.classList.add('bg-primary-container', 'text-on-primary-container');
+                btn.classList.remove('text-on-surface-variant', 'hover:bg-surface-variant');
+
+                // Update Views
+                views.forEach(v => {
+                    v.classList.add('hide');
+                    v.classList.remove('fade-in');
+                });
+                
+                const targetView = document.getElementById(`view-${targetRole}`);
+                if (targetView) {
+                    targetView.classList.remove('hide');
+                    // re-trigger animation
+                    void targetView.offsetWidth;
+                    targetView.classList.add('fade-in');
+                }
+
+                closeDrawer();
+            });
+        });
+
+        // OTP Input Logic (Auto advance)
+        const otpInputs = document.querySelectorAll('input[maxlength="1"]');
+        otpInputs.forEach((input, index) => {
+            input.addEventListener('input', () => {
+                if(input.value.length === 1 && index < otpInputs.length - 1) {
+                    otpInputs[index + 1].focus();
+                }
+            });
+            input.addEventListener('keydown', (e) => {
+                if(e.key === 'Backspace' && input.value === '' && index > 0) {
+                    otpInputs[index - 1].focus();
+                }
+            });
+        });
+
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const html = document.documentElement;
+
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            if (html.classList.contains('dark')) {
+                themeIcon.textContent = 'light_mode';
+            } else {
+                themeIcon.textContent = 'dark_mode';
+            }
+        });
+
+        // Bottom Nav Active State Logic (Visual Demo only)
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                navItems.forEach(n => {
+                    n.classList.remove('bg-primary-container', 'dark:bg-primary-container', 'text-on-primary-container');
+                    n.classList.add('text-on-surface-variant', 'dark:text-on-surface-variant', 'hover:bg-surface-variant/50');
+                });
+                item.classList.add('bg-primary-container', 'dark:bg-primary-container', 'text-on-primary-container');
+                item.classList.remove('text-on-surface-variant', 'dark:text-on-surface-variant', 'hover:bg-surface-variant/50');
+            });
+        });
+
+    </script>
+</body></html>

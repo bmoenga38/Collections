@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ECOSYSTEM - Inventory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#93000a",
+                        "surface-bright": "#31394d",
+                        "surface-container-low": "#131b2e",
+                        "on-tertiary": "#3f2e00",
+                        "tertiary-container": "#b68a00",
+                        "on-secondary-fixed-variant": "#92002a",
+                        "on-secondary": "#67001b",
+                        "surface-container-highest": "#2d3449",
+                        "on-surface-variant": "#bcc9c6",
+                        "error": "#ffb4ab",
+                        "secondary-fixed-dim": "#ffb2b7",
+                        "surface-variant": "#2d3449",
+                        "secondary-container": "#b50036",
+                        "on-secondary-container": "#ffc2c4",
+                        "on-error": "#690005",
+                        "surface-container-lowest": "#060e20",
+                        "on-surface": "#dae2fd",
+                        "tertiary-fixed-dim": "#f7be1d",
+                        "primary-fixed": "#89f5e7",
+                        "surface-container": "#171f33",
+                        "tertiary": "#f7be1d",
+                        "on-primary-container": "#00302b",
+                        "background": "#0b1326",
+                        "tertiary-fixed": "#ffdf9a",
+                        "inverse-primary": "#006a61",
+                        "on-secondary-fixed": "#40000d",
+                        "primary-container": "#29a195",
+                        "on-primary": "#003732",
+                        "on-background": "#dae2fd",
+                        "secondary": "#ffb2b7",
+                        "outline": "#879391",
+                        "surface-container-high": "#222a3d",
+                        "primary": "#6bd8cb",
+                        "inverse-on-surface": "#283044",
+                        "on-tertiary-container": "#372700",
+                        "surface": "#0b1326",
+                        "outline-variant": "#3d4947",
+                        "inverse-surface": "#dae2fd",
+                        "primary-fixed-dim": "#6bd8cb",
+                        "on-primary-fixed-variant": "#005049",
+                        "secondary-fixed": "#ffdadb",
+                        "on-tertiary-fixed-variant": "#5a4300",
+                        "surface-dim": "#0b1326",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#6bd8cb",
+                        "on-primary-fixed": "#00201d",
+                        "on-tertiary-fixed": "#251a00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "margin-mobile": "24px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Space Grotesk"],
+                        "body-lg": ["Space Grotesk"],
+                        "label-lg": ["Space Grotesk"],
+                        "label-md": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "headline-xl": ["Space Grotesk"],
+                        "headline-sm": ["Space Grotesk"],
+                        "body-md": ["Space Grotesk"],
+                        "headline-lg-mobile": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        /* Custom velvet rose for low stock alerts as per instructions, although not explicitly in theme config, matching the requested hex #f43f5e for specific alert accents */
+        .text-velvet-rose { color: #f43f5e; }
+        .bg-velvet-rose { background-color: #f43f5e; }
+        .border-velvet-rose { border-color: #f43f5e; }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md antialiased overflow-x-hidden min-h-screen pb-[100px]">
+<!-- TopAppBar (Web & Mobile) -->
+<header class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-xl bg-surface-container-low/60 shadow-sm hidden md:flex justify-between items-center px-margin-desktop h-16">
+<div class="flex items-center gap-4 text-primary">
+<span class="material-symbols-outlined font-headline-sm text-headline-sm hover:bg-surface-variant/50 transition-colors active:scale-95 duration-200 cursor-pointer p-2 rounded-full">grid_view</span>
+<span class="font-headline-md text-headline-md tracking-tighter">ECOSYSTEM</span>
+</div>
+<nav class="flex gap-8">
+<a class="text-on-surface-variant hover:text-primary transition-all" href="#">Cart</a>
+<a class="text-on-surface-variant hover:text-primary transition-all" href="#">Jobs</a>
+<a class="text-primary font-bold hover:text-primary transition-all" href="#">Inventory</a>
+<a class="text-on-surface-variant hover:text-primary transition-all" href="#">Insights</a>
+</nav>
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined font-headline-sm text-headline-sm hover:bg-surface-variant/50 transition-colors active:scale-95 duration-200 cursor-pointer p-2 rounded-full">account_circle</span>
+</div>
+</header>
+<!-- TopAppBar (Mobile Only - Simplified) -->
+<header class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-xl bg-surface-container-low/60 shadow-sm md:hidden flex justify-between items-center px-margin-mobile h-16">
+<div class="flex items-center gap-4 text-primary">
+<span class="material-symbols-outlined font-headline-sm text-headline-sm hover:bg-surface-variant/50 transition-colors active:scale-95 duration-200 cursor-pointer">grid_view</span>
+<span class="font-headline-md text-headline-md tracking-tighter">ECOSYSTEM</span>
+</div>
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined font-headline-sm text-headline-sm hover:bg-surface-variant/50 transition-colors active:scale-95 duration-200 cursor-pointer">account_circle</span>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="pt-[80px] md:pt-[100px] px-margin-mobile md:px-margin-desktop max-w-[1440px] mx-auto">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-stack-lg">
+<div>
+<h1 class="font-headline-xl text-headline-xl md:hidden mb-2">Inventory</h1>
+<h1 class="font-headline-xl text-headline-xl hidden md:block mb-2">Inventory Dashboard</h1>
+<p class="text-on-surface-variant font-body-lg text-body-lg">Manage stock levels and track high-priority items.</p>
+</div>
+<div class="flex gap-4 w-full md:w-auto">
+<button class="flex-1 md:flex-none flex items-center justify-center gap-2 bg-transparent border-2 border-[#f43f5e] text-on-background px-6 py-3 rounded-full font-label-lg text-label-lg hover:bg-[#f43f5e]/10 transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">barcode_scanner</span>
+                    Scan Barcode
+                </button>
+</div>
+</div>
+<!-- Quick Stats Bento Grid -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-stack-lg">
+<div class="bg-surface-container-high rounded-xl p-4 flex flex-col justify-between h-[120px]">
+<span class="text-on-surface-variant font-label-md text-label-md">Total Items</span>
+<span class="font-headline-md text-headline-md text-primary">2,451</span>
+</div>
+<div class="bg-surface-container-high rounded-xl p-4 flex flex-col justify-between h-[120px]">
+<span class="text-on-surface-variant font-label-md text-label-md">Low Stock Alerts</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-velvet-rose" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="font-headline-md text-headline-md text-velvet-rose">12</span>
+</div>
+</div>
+<div class="bg-surface-container-high rounded-xl p-4 flex flex-col justify-between h-[120px]">
+<span class="text-on-surface-variant font-label-md text-label-md">Dresses</span>
+<span class="font-headline-md text-headline-md">842</span>
+</div>
+<div class="bg-surface-container-high rounded-xl p-4 flex flex-col justify-between h-[120px]">
+<span class="text-on-surface-variant font-label-md text-label-md">Shoes &amp; Bags</span>
+<span class="font-headline-md text-headline-md">1,609</span>
+</div>
+</div>
+<!-- Category Filters -->
+<div class="flex overflow-x-auto pb-4 mb-stack-md gap-2 hide-scrollbar">
+<button class="px-6 py-2 rounded-full bg-primary text-on-primary font-label-lg text-label-lg whitespace-nowrap">All Items</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface hover:bg-surface-variant transition-colors font-label-lg text-label-lg whitespace-nowrap">Dresses</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface hover:bg-surface-variant transition-colors font-label-lg text-label-lg whitespace-nowrap">Shoes</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface hover:bg-surface-variant transition-colors font-label-lg text-label-lg whitespace-nowrap">Bags</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-velvet-rose hover:bg-[#f43f5e]/10 transition-colors border border-velvet-rose/30 font-label-lg text-label-lg whitespace-nowrap flex items-center gap-2">
+                Low Stock
+            </button>
+</div>
+<!-- Product Grid -->
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-gutter">
+<!-- Item 1: Low Stock Alert -->
+<div class="bg-surface-container-high rounded-[24px] overflow-hidden shadow-[0px_10px_30px_rgba(0,0,0,0.1)] hover:scale-[1.02] transition-transform duration-300 border border-velvet-rose/50 relative">
+<div class="absolute top-4 left-4 z-10">
+<span class="bg-velvet-rose text-white px-3 py-1 rounded-full font-label-md text-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span> Low Stock (2)
+                    </span>
+</div>
+<div class="h-48 w-full bg-surface-variant relative">
+<img alt="Silk evening dress" class="w-full h-full object-cover" data-alt="A luxurious emerald green silk evening dress displayed on a sleek, minimalist mannequin in a high-end boutique setting. The lighting is dramatic, spotlighting the shimmering texture of the fabric against a deep, moody background. The overall aesthetic is elegant, high-contrast, and modern, reflecting an exclusive fashion atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0RsRKA2J70Jz7-06w-BiWQOKOuZsUzjeEFU77wP3j8TqCGtk9m2_v1hMYbHy6ISQw8yblg1IWeLARTDPMwBOQ5MQSrKZY41BAmPmWfdH0OgsaAQPjehI7Cj0oe3dbNCm_54ouez7Bmy_EsJVZJSuGcb3aWKckm3MPFOKFilTcrX3eDyZTjBfLeuPFyHhZbwKZkKcaeHCDHP0G2bBVFfr6qnqmmL0RlZd6EbogCjFoCWtLMACul7yPNSPA6OGRbdOgSUPvZmyxxU4r"/>
+</div>
+<div class="p-4 flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm truncate">Emerald Silk Gown</h3>
+<p class="text-on-surface-variant font-label-md text-label-md">SKU: DR-092-EM</p>
+<div class="flex justify-between items-center mt-2">
+<span class="font-body-lg text-body-lg text-primary">$1,250</span>
+<span class="text-velvet-rose font-bold font-label-lg text-label-lg">2 in stock</span>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container-high rounded-[24px] overflow-hidden shadow-[0px_10px_30px_rgba(0,0,0,0.1)] hover:scale-[1.02] transition-transform duration-300 border border-[#1e293b]">
+<div class="h-48 w-full bg-surface-variant relative">
+<img alt="Leather stilettos" class="w-full h-full object-cover" data-alt="A pair of sleek, black patent leather stiletto heels positioned elegantly on a reflective dark glass surface. The background is a seamless, deep charcoal gradient, emphasizing the sharp silhouettes of the shoes. High-end, pristine lighting highlights the glossy finish, conveying a sense of luxury and minimalist sophistication." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCK6FhVzwGvmr0U6XEi7LBbPbyb18Gp-sK6PLJZnO9Mb8F88qQn0wh0izUjgH3fJU1mskm1Io9PKSI-s1fbB-GKdsO23of_UzmpbPNN-iDghMqYWdPPpt2WIq5wOLcnYPKYWalW4eBu9VNWPMW42PGSIz3_wqWPAdizi2PUoV1Qn5qYBHDnjQSknQaotsHzwNoK8wJ6HBCEAgkUM5krF_PqRnpRyCjtNojas48SUQl0uh8sX2Fq9X0g7XdeVgn_R0iaqZW8gbiGFR_J"/>
+</div>
+<div class="p-4 flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm truncate">Noir Stilettos</h3>
+<p class="text-on-surface-variant font-label-md text-label-md">SKU: SH-104-BK</p>
+<div class="flex justify-between items-center mt-2">
+<span class="font-body-lg text-body-lg text-primary">$890</span>
+<span class="text-on-surface font-label-lg text-label-lg">14 in stock</span>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="bg-surface-container-high rounded-[24px] overflow-hidden shadow-[0px_10px_30px_rgba(0,0,0,0.1)] hover:scale-[1.02] transition-transform duration-300 border border-[#1e293b]">
+<div class="absolute top-4 left-4 z-10">
+<span class="bg-[#eab308] text-black px-3 py-1 rounded-full font-label-md text-label-md">New</span>
+</div>
+<div class="h-48 w-full bg-surface-variant relative">
+<img alt="Designer tote bag" class="w-full h-full object-cover" data-alt="A high-quality, structured leather tote bag in a warm caramel hue, sitting alone on a stark, dark grey minimalist pedestal. The lighting is soft yet directional, bringing out the fine grain of the leather and the solid brass hardware details. The scene represents a premium, boutique retail display." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9XN-J7EDSqtYdkh9gq1H_GIcEvY4AoHy2CS6QY3m4Ol7v51lGwIMEYv_47bxI5ezp3H2RXGYTptqKBfGAN6jW_eFlSMLujGz2fkFRaKR7Zrvjiby3152XagmR0OkcCdgvMeSCgu0vZ6wqFrIJxlCpv2PBRYZpY9MMPk-hGBOCV12iVXstQC9x4oUGeA0jsaTO6mqhhF_tyIUYhAjwasiuFpQAtQgCDbXstmvQuDN5rRyoyn8oErmKmY3b8OB2x1V6HBHUJA5MSN4v"/>
+</div>
+<div class="p-4 flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm truncate">Caramel Leather Tote</h3>
+<p class="text-on-surface-variant font-label-md text-label-md">SKU: BG-055-CR</p>
+<div class="flex justify-between items-center mt-2">
+<span class="font-body-lg text-body-lg text-primary">$1,450</span>
+<span class="text-on-surface font-label-lg text-label-lg">8 in stock</span>
+</div>
+</div>
+</div>
+<!-- Item 4: Low Stock Alert -->
+<div class="bg-surface-container-high rounded-[24px] overflow-hidden shadow-[0px_10px_30px_rgba(0,0,0,0.1)] hover:scale-[1.02] transition-transform duration-300 border border-velvet-rose/50 relative">
+<div class="absolute top-4 left-4 z-10">
+<span class="bg-velvet-rose text-white px-3 py-1 rounded-full font-label-md text-label-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span> Low Stock (1)
+                    </span>
+</div>
+<div class="h-48 w-full bg-surface-variant relative">
+<img alt="Makeup pouch" class="w-full h-full object-cover" data-alt="A small, intricately beaded evening clutch bag resting on a luxurious dark velvet cloth. The lighting is focused, creating a high-contrast environment that makes the silver and crystal beads sparkle intensely against the black backdrop. The mood is exclusive, emphasizing the delicate craftsmanship of the accessory." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkadgfC44Gf4UXL5oXb5zW_hOz8wfxzBBTMp1WVQw86SQ-Km11ftVjn2Hsat3oiuBeh4AH9-Xkh87QMjOg5pJ0kyTOZd5omvoMsQ4HIUcuhmjD3mCssus0DnHxrMKVcmfWYIpjuYQhe4GrXiQSVSfblfASh6nHfWtpyZ22rifvFUJwhGaL1wQv09WsjOTjAyI5w2eIEi5VK481joqse5KBDXISy1TuznTx6m6xIeF3Xfut3k9c8TdeF332_SEkXBO0-FSvEKofMqtR"/>
+</div>
+<div class="p-4 flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm truncate">Crystal Evening Clutch</h3>
+<p class="text-on-surface-variant font-label-md text-label-md">SKU: BG-201-SL</p>
+<div class="flex justify-between items-center mt-2">
+<span class="font-body-lg text-body-lg text-primary">$650</span>
+<span class="text-velvet-rose font-bold font-label-lg text-label-lg">1 in stock</span>
+</div>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="bg-surface-container-high rounded-[24px] overflow-hidden shadow-[0px_10px_30px_rgba(0,0,0,0.1)] hover:scale-[1.02] transition-transform duration-300 border border-[#1e293b]">
+<div class="h-48 w-full bg-surface-variant relative">
+<img alt="White blouse" class="w-full h-full object-cover" data-alt="A crisp, tailored white cotton blouse presented on a simple black wooden hanger against a dark, textured charcoal wall. The lighting is cool and clean, highlighting the structural folds and premium fabric quality. The overall composition is minimalist, sophisticated, and focused entirely on the garment's design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuhYujQOXXxjqnnRJlC8ykOo6ZdPujoG52RyVyFpZjQXpkgnSM5YUDKBoH0s0nK8H5lni87EECvkI78O1IAyBPNR6S7tLAvOAOkqiiuMAmdNmsJsBoWkOkloRpHtSoJLpFwCyLGVhnnP_cL2gaLx4mvcc3m11xIQP6AePox_vHEIkSTb2QGU7BS7y3RHGUzRrlfFWFaKR7RAhxaZPqZhkM8FBZvksV5f6jpwyHYQUoVxFaIHUS_M1vjh4lYyPgaVwH9RIMBK8qkfEJ"/>
+</div>
+<div class="p-4 flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm truncate">Tailored Cotton Blouse</h3>
+<p class="text-on-surface-variant font-label-md text-label-md">SKU: TP-011-WH</p>
+<div class="flex justify-between items-center mt-2">
+<span class="font-body-lg text-body-lg text-primary">$320</span>
+<span class="text-on-surface font-label-lg text-label-lg">24 in stock</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (Mobile Contextual - Assuming it's needed for adding items quickly) -->
+<button class="fixed bottom-[100px] right-margin-mobile md:bottom-margin-desktop md:right-margin-desktop bg-[#0d9488] text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined font-bold">add</span>
+</button>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface/60 backdrop-blur-xl bg-surface-container-high/60 shadow-[0px_-10px_30px_rgba(0,0,0,0.3)] md:hidden flex justify-around items-center h-20 pb-safe px-4">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-300 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mb-1">shopping_bag</span>
+            Cart
+        </a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-300 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mb-1">local_shipping</span>
+            Jobs
+        </a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 duration-300 font-label-md text-label-md font-bold" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+            Inventory
+        </a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-300 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mb-1">insights</span>
+            Insights
+        </a>
+</nav>
+<style>
+        /* Utility to hide scrollbar but keep functionality */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</body></html>
